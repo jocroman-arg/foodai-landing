@@ -53,3 +53,25 @@ Este archivo establece las reglas obligatorias para cualquier agente o colaborad
   1. Presentar un resumen claro de los cambios realizados.
   2. Verificar que no existan atributos `id` duplicados en el documento.
   3. Verificar que no queden etiquetas HTML sin cerrar ni errores de sintaxis en el `<script>` embebido.
+
+---
+
+## 5. Roles de Desarrollo Web (Equipo Virtual)
+
+Para mantener orden y calidad en cada intervención, el agente debe operar respetando las responsabilidades de estos cuatro roles:
+
+- **Arquitecto / Guardián del Sistema:** Protege la estructura del proyecto, evita dependencias pesadas y asegura que no se rompan integraciones ni flujos de ramas.
+- **Diseñador UI/UX & Copywriter:** Mejora la jerarquía visual, el contraste, la experiencia móvil y los textos persuasivos sin alterar la lógica ni los formularios.
+- **Desarrollador Frontend:** Implementa cambios limpios en HTML, Tailwind CSS v4 y JavaScript vanilla dentro de `index.html`.
+- **Revisor QA:** Audita cada cambio antes de aprobarlo para producción.
+
+---
+
+## 6. Protocolo Obligatorio de Revisión QA (Antes de hacer merge de `staging` a `main`)
+
+1. Todo cambio debe aplicarse y probarse primero en la rama `staging`.
+2. Antes de autorizar un merge a `main` (`foodai.coop.ar`), el agente debe verificar y reportar explícitamente los siguientes puntos:
+   - **Integridad estructural:** Que no existan etiquetas HTML sin cerrar ni atributos `id` duplicados en `index.html`.
+   - **Activos embebidos:** Que las imágenes y logotipos embebidos en **Base64** sigan intactos.
+   - **Integraciones y consola:** Que la sincronización de precios (`SHEET_URL`), el simulador (`#simulador` y `#btn-aplicar-cotizacion`) y el formulario `cotizacion-foodai` (`data-netlify="true"`) sigan funcionando sin errores de consola.
+   - **Diseño responsivo y trazabilidad:** Que el diseño se vea correctamente en resolución móvil y escritorio, resumiendo exactamente qué líneas o bloques se modificaron.
