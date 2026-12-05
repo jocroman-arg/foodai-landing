@@ -38,12 +38,10 @@ Este archivo establece las reglas obligatorias para cualquier agente o colaborad
 
 ---
 
-## 3. Activos locales
+## 3. Activos e imágenes
 
-- Respetar los nombres y rutas exactas de las imágenes locales ubicadas en la raíz del proyecto:
-  - `./LOGO FOODAI.png`
-  - `./foodai_hero.png`
-- No renombrar ni mover estos archivos sin autorización explícita.
+- Todas las imágenes y logotipos del proyecto están embebidos directamente en formato **Base64** dentro de `index.html`.
+- No eliminar, truncar ni reemplazar estos activos embebidos por rutas locales o externas salvo que se solicite explícitamente.
 
 ---
 
