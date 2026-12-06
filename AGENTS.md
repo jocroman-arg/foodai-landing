@@ -75,4 +75,7 @@ Para mantener orden y calidad en cada intervención, el agente debe operar respe
    - **Integridad estructural:** Que no existan etiquetas HTML sin cerrar ni atributos `id` duplicados en `index.html`.
    - **Activos embebidos:** Que las imágenes y logotipos embebidos en **Base64** sigan intactos.
    - **Integraciones y consola:** Que las interacciones del MVP (`selectWeekendMenu()`, `selectInterest()`, `syncInterestUI()`, calculadora `#calculadora-vendedores` / `updateSellerCalculator()`, menú móvil) y el formulario segmentado `cotizacion-foodai` (`data-netlify="true"`) sigan funcionando sin errores de consola.
-   - **Diseño responsivo y trazabilidad:** Que el diseño se vea correctamente en resolución móvil y escritorio, resumiendo exactamente qué líneas o bloques se modificaron.
+   - **Diseño responsivo (Mobile-First) y trazabilidad:** Verificar específicamente en **celulares (360px–430px)**, tablets (`md`) y escritorio (`lg`/`xl`):
+     - Cero desborde horizontal (`overflow-x: clip` en `html, body`, efectos de fondo contenidos en `fixed inset-0 overflow-hidden`, y `min-w-0` / `break-words` en grillas y valores largos).
+     - Controles táctiles cómodos (`min-h-[44px]` en botones, menú móvil, atajos de calculadora y selectores) e inputs con `text-base sm:text-sm` para evitar zoom automático en móviles.
+     - Apilamiento natural en una columna (`grid-cols-1`) en móvil sin solapamientos de badges/ribbons ni márgenes que aprieten el contenido, resumiendo exactamente qué líneas o bloques se modificaron.

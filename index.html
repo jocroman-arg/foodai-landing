@@ -29,11 +29,16 @@
       --color-brand-card: #18181b;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
     body {
       font-family: var(--font-sans);
       background-color: var(--color-brand-dark);
       color: #f4f4f5;
-      overflow-x: hidden;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -63,12 +68,12 @@
       animation: pulse-glow 10s ease-in-out infinite;
     }
 
-    /* Estilo del deslizador de la calculadora de vendedores */
+    /* Estilo táctil del deslizador de la calculadora de vendedores */
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #a3e635;
       cursor: pointer;
@@ -78,13 +83,13 @@
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
       box-shadow: 0 0 16px rgba(163, 230, 53, 0.85);
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #a3e635;
       cursor: pointer;
@@ -94,27 +99,29 @@
   </style>
 </head>
 
-<body class="selection:bg-brand-lime/30 selection:text-brand-lime">
+<body class="selection:bg-brand-lime/30 selection:text-brand-lime overflow-x-clip">
 
-  <!-- Luces de Fondo (Mesh Gradients) -->
-  <div
-    class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-emerald/10 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse-glow">
+  <!-- Luces de Fondo contenidas (Mesh Gradients sin desborde horizontal en móvil) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+    <div
+      class="absolute -top-24 -right-24 w-72 h-72 sm:w-[500px] sm:h-[500px] bg-brand-emerald/10 blur-[100px] sm:blur-[120px] rounded-full animate-pulse-glow">
+    </div>
+    <div
+      class="absolute top-[40%] -left-24 w-80 h-80 sm:w-[600px] sm:h-[600px] bg-brand-lime/5 blur-[110px] sm:blur-[150px] rounded-full animate-pulse-glow"
+      style="animation-delay: 3s;"></div>
+    <div
+      class="absolute -bottom-24 -right-24 w-80 h-80 sm:w-[600px] sm:h-[600px] bg-brand-emerald/5 blur-[110px] sm:blur-[150px] rounded-full animate-pulse-glow"
+      style="animation-delay: 5s;"></div>
   </div>
-  <div
-    class="absolute top-[40%] left-[-100px] w-[600px] h-[600px] bg-brand-lime/5 blur-[150px] rounded-full pointer-events-none -z-10 animate-pulse-glow"
-    style="animation-delay: 3s;"></div>
-  <div
-    class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand-emerald/5 blur-[150px] rounded-full pointer-events-none -z-10 animate-pulse-glow"
-    style="animation-delay: 5s;"></div>
 
   <!-- Header / Nav -->
-  <header class="sticky top-0 z-50 w-full border-b border-zinc-900 bg-brand-dark/70 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+  <header class="sticky top-0 z-50 w-full border-b border-zinc-900 bg-brand-dark/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink">
         <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAABjCAYAAABtwvLFAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAE5MSURBVHhe7Z13nBNFG8d/M5vk+h299967gIKoFOlFeu+gYkOR1wICNooovTcFpCiIIL03EVCQXo/eO1y/lJ15/5jZXFzvLsnVgPvls1wys7vZbHb3N8/M8zxDOOcwMDAwMDAweLqh+gIDAwMDAwODpw9D0A0MDAwMDJ4BDEE3MDAwMDB4BjAE3cDAwMDA4BnAEHQDAwMDA4NnAEPQDQwMDAwMngEMQTcwMDAwMHgGMATdwMDAwMDgGcAQdAMDAwMDg2cAQ9ANDAwMDAyeAQxBNzAwMDAweAYwBN3AwMDAwOAZwBB0AwMDAwODZwDia7Otcc7BOUCIvua/BzFOgoGBgYGBh/ikoDPGni4xIwTgHAABkDbnk0tBp0/TeTAwMDAwyDR8TtDPh1/AmbNnuwYGBs9k4CEgQtqJi/XOOAcD51I85VfgoAQgoCCEgBBwgHBCibYCwME55xwEHAADoAJQwaGCg3HC5R4BQsApoRyEcELAQAgnIFzUcsIZJwAIpQSEUE2CRZ04KnDOCUAICAgV24KDAxyEc045OOXiN6CMcYVxZgKgyC8bUbxI4aklixWfqChK1FPVwDEwMDAwyHB8TtBnz1+AcROmHrEEBFeycU5BCaiUSiGSDCoABi7EEULkwQFKOAihoASyCUDEnwQhBaTlS5wVHJxzECKEXzQTxHtCND2Wu3OBM/H5ChENCGe5s6ucg3MiCxKGEDgX24ljdjY0ZBkHJwQgHCbCMah3T/Zm3z4j/P39v6bUcHcwMDAwMEganxP0STNnY+zEGeEOai4ezzkhRHjuaYLuNJ+RILIcUjghjG/CXQRWiqvARZw5kYa6rCHaPrQ/CXUuuxP70NbTzh2Rx+BUb+3QiOyJT1gvoUZ8H9cq7jxeBjNh+OD1vnh3YL9RAf7+X1JKmVjTwMDAwMDg3/ic2cc4AVfMJkYsUIkJjFAwUHBQgCjgxAQGBVyWcSjgUMCIGRxiYcQETkzgMIFzuQ0xgRNF/IUCRihUooBpCxTne07FNtp2DGLRykS9Ak5NYDRh36Je1GnHCEKdZRzyLxF12meJ76UtYhsQCkIoCAiTwwMGBgYGBgZJ4nOCTkFAiRBrwgnAKQijIFwB51SYy8KUFRYwpLXtNNlJwjrO9xREW0Dl1xb74pwIcYX2moAzAs6paFwImx8cBIwTMC4bHVwzqV0XaW4z0aVPxIg+KCfyuwBgDGAMjHOAc+EPoHX1y+/FOQFnDJyLgQUDAwMDAwN3+JygA0LZFIjuaOoMYePiL0kI59LqhQ2vgkIFcfq8cQAMBAyEi78AAzgT++KikxyyWaAtHFzsmMhtuNxeW7T9yPWp/DznZ2rrcLFw5roPOY6vfYTUaiK/mxjb1yBgLGHc38DAwMDAIDl8bwx9xhyMmzrnigOWQvGqg4AIYZdarrNYtdfaCLR4rf9GrjLpfMldXruSMBwvBJ7LQue6Yu/EZSxdKxXHJhsbLp/j+pEAASda4yFhXTHuL7znODhMsGHwgF54/40BIwIDAr40nOIyHlVluHTtOs6cv4Ar128iKjoGUdHRgVHRMdmsNntwUIA/QoKDY0OCgyKyhIVGlixWhJcrVRx5cuXU7+qZ5Pbdezh9/iLCL11BRGQUIqOjQ6KjYwpHx8YVDPD3Cw0JDnIEBwXdDQkOuly0UIG7ZUsVdxQrVBDGtWxgkD74nKBPnDEb46bOucyIX+E4h4MIi1ha507vtIRjFq5troKuRxNNuQ7XdsMS9kcS1hMk7IuDCMta1nMihB5OQU+QcU2wE3YlWgdEC4eTcC6aGFya6QRix6JUCjpxYPCAnuki6DN/WIrZi5b7ARgFoD2AeADHAfwF4DSAewBscnUtvM8u/7qO5xMAily0sQzXH4kBcLhsq21DXPbLAZgBZAVQHEABABcnfPHp7vp1a1tdPivd4Zzj8PFT2LxzL3bv/xOnz13IFhMbOw9AUwD++vWTgOfKke12xXJlPmpUr86yJvVfVAsXyK9f56nk8rUb2LRjD7bv/QPHT5/Le//ho08B9Pfi3CA4KNBWrnTJtS+/UPPjxq+8eKlqhXLMF0Iy/zpyHAOGDAeAqgA+AVAawHkAvwI4ASBWrup6jZsBBAAIAhAo37veC/4A/OT6qtlksgYHB8YGBwXGBQUGxoSFhjwqUjD/3ZJFizwpWayIo2SxwggMCEg4qGeE0+cvoOsbH0DeR6MBFATwGMBl+XzIIlfd/fG7A7/t3KbFw3/uIfOQz0pFXge1AZwEME5eGzkBVAcQmjtXjs2bly84ntn+Tj4n6BNmzMK4aXMucRJQJN5mFz5hmpVOtLFrvaAnvOLipYBrMktE7hdIy5lzIab/cF93fa0JsCxzfl7C/kBcwuC0rf71XBKfq32UJv3apgQEnDLRJJH+ApqFrlAVg/v3xAdv9E9zQR8/fR4dPXnmHXlB+iRLZnyHZg1fzg/glr4urbl45RrmL12BdVt30us3b78F4H+yYZEW8KoVyp1r06zRO707td0WGhKsr/dpnkRE4oefVmH1xq04dupseQAjAXTQr5dSChfIH9m80cttBnTvtKtIwfyZ9jD6/eBhtOwxsA6ABQBK6eszArPJZK1VvfLm+nWf//blOrUOVilf1uYLjZ3U8u6wL7F4xeppAHrLxk+SVChTyrpnzdKVhJDu+rrMYPz0eRg9eebHAMbo61wpXCA/ju74bT+AF/R1GUnaqUSaQQAOJkRTFnHZby21FM4Y8QQr19kvL1eTexK7IWJsPGGMXLqryf1Ib3I5ji2tcim88uPk4Wjj+MKqdo57a8cEuT9RC5Kg3M7jIZxLfz4irH0mWhrctUEgD5yLFgBPp0aXn77ABzHrC9KSQ0dPoN/gT1C7afuwmT8s/fX6zdt2AFPSUMwBgBw5ebrMyG8mb61cv2XEqPFTJt+6c1f7pX2W6zdvY/iYiahcv2Xo599O/ejYqbNMWidpJuYAcPXGzdAZ3y/ZUbNxWzZgyLADR06ezsxnkpJwt2Y8dofD7/eDh1t98d20PfXb9rBWbdD67IRZC5ree/BI0a/7tHDn3n2sWLsRABq5E3MAOHn2vN/W3ftezMzfIREy85r0Cp87UEJEF7eUXqc4JxjGUkDFylJ4Zbe4FH6S4G0GggSB5pxo/mwyiQwDAxPtBzBnuZRXkcdNprAR9rXrUWlHxuQr+V5uL45RmOcJ+xQHLixycbza/v7pzCdf83R1iku/Pacd6XJT37pzF33e+wiNOvYusmrDlt8cqvoYQJv0vh+eRESGTp678N3qr772ZNzUOd9abdqohu8QH2/F15Nm4rkmbQOnf//jm5FR0U8AjE2v30LD7nBg5dpNteq37eEYMGTYmbv3H+hXyQhiXIaGMp2rN26W/nLC9A2V67ewDfpo5IRzFy7l06/j68xbsgLx8daBALLp65Ji1sKluQD8qC/PRCz6Al8lXR9gKYIAzCVbq2s5h+y61gxfzYTVItU0pddMXS7GqzXp0ixtTTTFPqS4u4i105KX+4eLpa45r2ntB7FoYWdcbC27153lJEHoXT9d22dCjfwrjz/heNOFp+EitesLUgNjDHN//Al1WnbG6o3bxgE4B6Blup7lRIiPt4aOnTp7yMuvdb+558Bfg/X1mcXOfQdRr01XfDtjXgOr1fYQwIyMPjcAyMq1m8rUadEp5vtlK99mLEOHJB+l9TWXFsTHW+myX9e9X69115vDx0z8LiIyKrd+HV8kNi4Oi37+FQDeBpBdX58UO/cd9D968kxNfXkmUlRf4Kv4pKBr0prwLHGN+3a+kF3Xors9QaITRFkosVYv/hHZ1a31r3OnqMrBbk1UpXWvdaO7fKpzPF+uINYlXPQMyH2IdWS59iEasrXizB0vP0wUSzGXDYd05GnoxhOnJw14HBGJjgPexf+++Kbdk4jIE3KcPFMbNWfDL+Zr3fONCV98N205Yyyvvj6jYIxh5DeT0bbPoNzhl65MALDVG0e39ODh4yeBH4wcM6Xz64OvRkRGZdS1as9sp6bksNntmP79jx/Uatr+9sq1m1qk95BUalm6ai3uP3z0HYDC3j7MZi1algfABH15JuHT59kVnxN06eSmGcjOUs1qdQqgNMtFd7s2Fu6isNJS/ofqcgLGpNUuRVeUizF0cKrZzfLzElsoOCGyG18cb0KyGnks0AbjxT4hPs75VQDnWIBcXzrOOkVfNj7khunkGONzlkgiROgLUsL5i5fRtEs/bN+7fySAFQAq6NfJRMjE2d936vXO//ZGx8T20lemN1HRMejx9lBMmbeoOoCbAN7XrlIfgGzdva9Q0679boVfvpqmY/dJkCuzG3mecPf+AzJgyLC1n3z97V27w1FCX+8LMMYwZ/FPAPASgBB9vTt+Xb8l+MatO4315ZmEzzby9PicoEtRTJBzZ/ez6JsWRnCCICY1zOzsaXd6tgmLnsgpSQmhIFR7nbBQ7R8RWeU0gaZElFFte7hkn3MuihR4TdihNU/+eWBENAREiteERsA/n6Kak1+6PVufhos01Y2O/YeOoFnX/sq5C5c+k2F66XZCU8O6rTuLN+/Wf9T9h4966+vSi3v3H6JZ1/7YsG1XFQCHfLXX5sz5i7maden348G/j63R16UxJT1x3PIVZi1clrVtn0Hn7t1/WFpfl9ms27oT4Zeu9AGQNyX3nM1ux5zFy7MB6KqvywQi9QW+is+FrU2eNRdfT5x+RqWBpawOlRIiMqwJZzlxaUilF5ouy5yXjLMdoK2vjVaLhgCHZjxLW18Kr0C84jKLHNf2R3TtnoRK5xvCtR4BbR3tvApL23ma5UFrPQEJm8h9EQBEZI9/f0BvPviN/iMCA/y/SoewtUh3Dy8/PwvKlyqpL84QRg19Fy/WrhEgY+RTxKlz4Wjd843Ah4+f/E+GW6WIsNAQVChTCmVKFkP2rFkQEhyMAD8/RMXEICo6RiZYuYCzFy7Bak2do1uNyhXiVn0/Y0RIcNC3+rq0JCo6Bq/1fpMcPn6qCoDDLneQV/j5WVC2ZHGUK1UCeXLlREhwEEKCghBntSIqOhoPHj3G2fBLOHn2PCKjovWbe0WObFntaxbN2lKuVIkW+rrUIsPWPgPwLoAc+npX8ufNDZNi0he7JTYuDhGRUbDZU91O/QcVy5bGrz/MKJc9a5az2pMps2nebQD++OvvP2TsdoqurSxhoTi2Y+3R0JDgqvq6jEKGrY0F8JG+zhVfCVvzTUGfNOMsp0El4+12F0EX9QkSKsamnePhWrIWpzAKyzjhPUT3tzb2DpluVVNhTaS1zgFCpfAmdK6LreT5ct2t8x5yEWhN0P+h8tqxuhbIN//wgOMwg2HwgF7pKehP3HWFyYuUyyQQRwBEyaQQeVzGWLVkM9QlqQbkF9O+qetrDe0LE7mdmAtevI+WXePvyMQTXnP1xk207PE6rt+8/S6ASS4n1yNKFCmMlo3ro1nDl1G9UnkQETpxA8Af0pkuRn7XACkAJa1WW8Wd+w7k2rB9N12/dScePUnZiEH9urXvL5018VM/i2Wevi4tsNps6DxwMNn1x8GyMhTNq3OTPWsWtGj0Cpo1fBkvvVATfhZLLIB9ALbJc6M5l5kABAMowDmvfejoiSbrt+3Ks3bLDuXS1ev63XpEofz54tb+OHtVofz50jROWQr6MACD3Qn64a2rUaxwQS6vzTj5PS0uSWcSO5/O6z8+3kquXL+B8MtXcTb8EvYc+BMHDx+D3ZGiSx0AUKNKRfwyf1r50JDgM4ncaxnKn38fQ+POfcsC+Dm1w1tffvz+tbf7dh8EYL2+LiOQgv4pgK/1da74iqCnnUqkGVz8J8ewudTEhHaHEFnIcucYOqRlLTeHtMbFrSW24ZSDEQ5CAUrFbGagBJwQoUqUiNndKAUjBFxRAMUsZlejBKA0YVGkNzuFLBPvGSFyERnmGRH7d5Zr34dq2xJwKmZkY3LmNUoUKIRCoVSEtacPnt70ewCUAdAQwGsAasg47RxyyS271XLL99nkkt1lnZxyfNJ1ySnrsstMUcFSHP1l+ZspFfP4eCu6D/oQ12/eHuitmFepUBbzJnyNAxtXYsSQt9fVqFyhGBFODBRAIQCdpbX/jQznGgngLQCv+vlZ8japX0+Z8vVnfn9vW9NhxJC3HblzJqsNibLj9wM5P/5y/HcABurr0oKhn4/Drj8OFvRWzPPmzoVRQ9/Fke2/YdJXw1e9+nLdCn4WC5E9Pa/Kc7IGwF4ABwD8DmATgHmEkP7PVa1UYNTQd00HN/1SadY3X9yoUKaUp9egk2s3bwV0H/Tha1arbYG+Lg3wNA5da8BaAITJ7++aJU4TddeFaou/vx8pU7I4aflqfTL0rf6mtYvnlAw/sG3a1NEjIqpXKq//LI84dPQEer499JSqskwfU5+9aDkATAOQ5JcJCQ5CrhzuI9nmL/m5oN3hGK4vz2BS1+2WgficoAvPcCj/tMmlIIMn3B+a4Eux53JbkISYbiLHqoWmc4AzUCo2IAQwUwoLVWCmivOvidKEhSgwEwUmosBEzFCI6Z8LNYMSMxRihgILTMQMEzHBRM0wETPM1AQzNUOhZpipxbkoVG5DzaDUBEUTcDl2rxAxjq9QMSafyVBpgTw1fDlxOk6ePd8TwHQPH9AICQ7CmGEfYvvKRWjXoklXRaH+MqTtsn5dD7CFhYasfP/1PuYDG1aU6t6+9d/6Fdzxw0+rQjds21UTQBF9XWpYv20XFq9YnVN+L4/ODQD06dIeBzas4O8N6DUjJDgoEEA7AKf063mCSVFOdGrTvOCuX5fQz//33q9BgYFeNdxOnDkX+OWE6ZVSa/0lQkxKG5GpQAVwISw05J3u7Vtn2bZyEf1t0exvqlUsH6df0R279/+JibMXnJMN40zh8rUb+G3z9lyykZPk9dWpdXN0b99GX/wvrly/SVZv2Orvy1ktfQnfFHQtUMx5OYi+bU3ancYlF0KtZWQTwi480HnCBoA2jSkICOOiGa7a4YiLAYuPBY+PBeLjAWs8YI0Dt8bJv7Hg1ljAFg/iXKwgNitg1S02K2Czgdus4FaxL24Vr7ktXu5TW98G2KyyXqzDrLHg1hiw+Bio8VGwx0cDnGnxd+mBp05xmoXxVLDnwF+YtXBZZZnRzKOGSMWypbF79VK80avLJEppfgDLAKRJHvksYaHhU0ePqL5s1sSXwkJDPD3nAIAho8b2u//wUXN9eUq59+ARPhw11gKgl6f3fvasWbBy/jRM+PyTw6EhwS1kb4TXYpMYikLxbv+ebXeuWmwuU7J4rBe9Rpi5cGn1PQf+Gv80XZsewl+sXeOjLT//EDh+5EfzgwIDvbpmxk+fRw4dPXHV0983rZmzeDkcqjpV5sRPkr5d2qNvl/ZPzCbTRX2dntmLllWS92Rm4fORDxo+N4Y+dc5cfDVx5nlGgkrEO2wilzuXmdW0oXHn2LX835k9TjPqRRC49t20O55zBsWkgKl2VChVFAVy5wZTVYCJkXJQ8QGEQHi5O9O5ipaGZi2LhDGuI+cQ3ffOBoc4LkCbrS3hUeUcQhcD+GKIQEuQI/cNpoIzhs7t2rIWTV8dYTabv07L0DU5hn7X3VihHBfaKbvaUzYgnIFYbTbUadFJuXjlWg8A3+vrE6N+3dpYMGksDwsN6SLH/NLthjh++lzR7m8N+eL6zdsej/92atPcMeubL16XOcZTxetDPyM/r9lQW/oBuKVooQJYMmMCL1uq+EIAffT1acmjJxHo/e7/Nu09cMjjUKUSRQrzfet/Wm0xm9vq67xFjqG/L52fkk3ccnjralascMEMiQj4+8SprP0Gf7L4yvWbzTxtvJQpWRx71iztbTaZFurr0pPHEZGoUr9lQGRU9HoAr+jrNRq8+DxWzp/GAJTv/8Gwe7+s23RJDl0kyZpFs/6sV/u55gAyNIWgHEMfDuBLfZ0rvjKG7nOCPnn2HIyeNDNcJSHF41WrGN3WIs8StDrhDWSfuybosojIfG/CgtdmTAMsFhNMlGPauK/wWrNX7wBYKx158skECLlll5VDzrAULx/yFrko8r1MIutEf7Np67guqosTmb6MyPzq2eQxmOX49RQAR3X7ThVeCvpWAM3TIoQsvZm/ZAU+/HxsOwA/eRKC9cJz1fDL/Gmqv79fj4yyAM5duBTUvNuA3g8fP5mayDXzL0yKgj1rli0uW6r4V3KGpxRx+vwFvNiqSwBjLNoT6y13zhzYsHQeL1a44DIA3fT16UFMbCza9Hrz+0PHTnocujfh808O9OnS/i0AXg9ruCIFfYhMOJRLX+9KRgo65DS1rXq8sebClaseZzWc/PVn6NmhjUfrphWTZv+Az7+b+qPsHUvSqpUTL30M4Nv9h46ozbr27wtgvn49V5rUr8eXzZq4XeaEzzCkoH8OYIS+zhVfEXS3N3ZGI+1eKgxSoZf/yMCmjaVLMRdd87KLXVN+cDDCnB7wXOuOZ6IRQAgAzhjnfJJ0PPoOwBA5leiL0vGrNoD6AJpJQWskkyTUleu8BOBll+Ul3fKy3L6hdBhqIvfTSuYNbys/r5OMtewiy14GUBZACQB901rMXfA0+5HWMPFprFYbpsxb5C+d7Nw+bEsWK4KFU7+Bv79f/4wScwAoXaJYzILJY3+2mM1f6esSw6Gq+Hbm/B7yekwx382YD8ZYI0/u+YAAfyyeNh7FChdclVFiDgBBgYFYPP3b/kUK5l+ur0uKyXMX1bLabB/ry1NIZoyhuyVv7lxYPmdS67y5c23R1yXF5Dk/wGa3p9V5cYvNbseC5SshLe0kny0lihRGk/r1uEwrrD5foypqVKm42N0zZtOOPeRs+EXNsTCj8Zn8/u7IjJOTLFSIsLR8tQam8GSHVBcxsYlWq60jTXPI7nMu49DlKpwQpxc7OCDTxflcD4UPQjy1CjKTH1euwbWbt16U8y0ni0lRMG30COTIlnUQgAztlgSAerWfu//+G30OyXBAt6zeuBVnzl/MLSMBvOb0+QtYvWmbAmC1vi4xPn7ndTxXtdJGAD30delNnlw51UlfDe8L4Iy+LjGu3rhJlqz8rbxsHKeWZEUlMylepBCmjh7RHMAuXc9goly6eh1Lfvkt2W7itGTl2k24fvN2LwDlknte9OrcFpRSq+t36NulPfekB3DWwmXV5FzkGY3PXhd6fE7QnVa3fA1oPz0HtBQxQoqdk6r8S8zl9tpeOABGAE4JVJ6Q6CUhXex/kqem1ekJy1evI1Lw3E4C8UavLqhZrfIKOaTh9uGYHnzwRt/fKpYt/a4nDwvGGH5as36s7OHxmuW/rgNj7N3kHrQaz1WthLf6dL8DYHdaOb95y0vP14zr07ldHU/ODQAsX7O+nOz1Si0hnvTuZBYNXnxe7detwwAAx/R1ifHT6vVKSiMRvGXO4uUA0Dq5iUxCgoPQvV0rLsM/nVmG2jZ/1ZE3d666/1z73/z024Ys9+4/rODJdZzGZPTnpRifE3TGOZiWbN0FLnU7oSYhoEuTc83RjENziHORdCKaA5yI+PN/fcB/D2+6Fn36dF24chWHjp2sBWCMvk5P9qxZMPStAXYAOzPqYZcYFrMZwwa/uRTAIE8aFb9t3k455yHJdWcmBucca7fsAIDx+rrEGPHB21xR6LFMsoScfPLeG0+CgwIreHJu/jpyHJev3bAACNTXeYmWHMZn+fS9Ny+EhYZc8yQ2+uDfx8iV6zfTNOwxMXb8fgDHTp2tIEPLknxWdGjVFFnCQq16Y8LPYkHPjm1OycRNSRIfb8W8pT+/DCBdEi4lg09fE6743oGK8W6qv4sJRIA6kVlZxFVDZI0cWXfxaieQjwIxcO5is4vEMv9hy1zDG0HX/xw+xW+btkMmpymlr9PTt2t7hIYEfwpgpr4uo2n8yousWsXy0dL5MlkuX7uBP48cnwKgqb4uOQ4cPoor12/CE8uzbq3qqFur+ml3WbEygpzZs/GeHV976Ol1unrj1lcBfKov95IAT85TZpItSxj6dGnXRlrpbu/L1Ru3Ende+6ll1sKlADAMQB19nSv9unaAvEcf6ev6dG4X5+dnqevuOy38aZV/bFyc2164NCbF6aczGp8TdEIJCCGqU5QTapziTYQsS8vcJTQMTs0WVri0yqV5LrYiHJwzZPA8y75IsjeOC/KM+i5bdv2uSOss2VaaSVHQv2tHuyfjdRlF/+4dfwHwuSfneMuu3wM8ja3X2LL7d3g69t6/W0cO4J7M9JbpvN6z830Az+nLE2Pr7n1hMlIlNXiaKS5TGdi9E6eURnsyJLF97x8WGSmTLpw6F46tu/dpzmpJnrtX6tRCuVIl1KQaaLlz5kCbpo0i9da7nnsPHmHZqnX53TUe0hiv7rnMxOcEXfaU/+tCFaPlXEyqomWD0yLWXC4jov2necFLq56CiBnRGAFnAOf/+oj/Gm4F5GnA7nDg+JlzZWTe92SpW6sGcuXMPsnTGPWMoFmDl+L9/CxR+vLEOHHmnL7ILcdPnYXMi58swUGBePWlukcywxEuKQrlz8drVqv8yJNr9cSZc1BVFgQgq77OC0zJiZKvkDd3Ljxfo2pLTxwHj58+R2V0Q7owa+EyyOGcZvo6V/p16wgAbyfnCNq/W8domfI5WWYvXl5d+oRkFH76Al/F5wRd3rqaSS2LpIjL+oRscHId6egmbHdhv4udJIyzi4Qx0mWOMTAf9G53JqzJmGPz9LenvtwNeTb8IuLi4nPJcMJkadqgHpfdfT4zHWJYaAheer7mIwC39XV6jp8+B5k3P9lZ8lw5ceY8ZOhksjSs9wICAvzj5JzoPkPT+vWsAP7Sl+uJjonF+YuXa8gkSCnF7onV6ws0bVAvRlqzyT4sIqOicTGFE+G44869+1i5bhOVcftJ9gIVL1IITV6pBwAbk+u+rlG5gr129Spr3X2n8EtXyPptuwp42nuTBhiCnlI0v3U4m8pi7PwfZri2gvRUl4HlzoVIy1xGt4EDYE4bn4FzBi663P/VGrfbHTh0+AhW/7Ye6zduyblh87ZqG7ZsK7lhy7aAjVu2Y/O2Hdi0dSc2bd0hli3bxbJ5OzZs3o4Nm3dg4+Yd2LBpO9Zt2or1m7Zhw+bt2LhFrr9tJzZv34XN23Zj0/ZdYtmxC5t27saWXXv9du7dV2jLjh1V9vz+e6GIiMj07Orx5sHlc9eJhhQ5eHKM1StX1C4Hn6JG5YqrAUzVl+u5e/8Bbt6+OwRAdX1dYly5fhP3H/5ruDJRqlWqoCU58ilqVK74EMD7+vLEOHHmXFGZQyKl+LxTnEaV8mUBYIert3gSkBNnzlGX2RHTjHlLViA+3vqlzK2RJL06tYWi0HUyzj9Z+nfrEAdglb5cz+xFy18A8J6+PJ14agTd5+KwJ86aja8nzQonSkhxq8NOxJCLtMm5MNy5M/+rVGyiWesJIW+abc7l+kyGqPkpFBZuw3eff8a7dGj7qZwxS67LERMTi7HjJ2f7ZfXqZdRieRXUBAYOxhkIRErYhHaANhYvj0dOpiIaGUIxOYcz+Y0zw53W4AB1euYTwmEiBJQzhAX4o1fXTqxT+3ZfBQUFpXge76SQmeKuylnTkkRmP9oGoEVa5TZPa8ZMmWX6ZtrcZjLG+l8NNA2TouD6kb2H/f39PpOWgs+wYdsudBs05D0AE5P7DgCwdvEcVrdW9VaeTCe5e/+faNPrzSIALrjrZVn1/YwHr9SpNdGTOP6MJCIyCkVqvFwcQLi7c/Ppe29i6Fv9Z3nSbatHZoqbJFPchurrXcnoTHGJ8SQiEkWfe6WwFPVi+npXRn74jmPwwN5rZeKqNCE2Lg5V6rci9x8+misTYCX62wQHBeL4rvXIGhZaSv6GyWJ3OFC9UZtC12/evqqv07N5+YI1NatV7p+e6WBlprhpcg6DJDEyxSUBhxBocXm4mOJaYhmi1Ys86EIY5Xpc5nXXri05I5t2rXEIcXeoHHZVJdKR6h+tLw4gzm4PfRRnszyIteN2VAzuRMbiXlQc7kbF4U5ULO5ExYi/kXG4Gx2Hu9HxuBsTj3sxcbgbE4c70bG4ExWLe9GxuB8bi7uxsbJcbh8Zg9sRMbj9JBp3I2Jw53EUHkZG4+7DR3jw5BH69OyOnt27XQwMDPR+0NRzEr0BXbHZ7Thx5lyuE2fO1Tpx5hzSczl34ZL+4z0iIjIqCEBxd9+nSMEC8Pf32ybD1XyKksWKQLs89XV6oqKjEy5oNzyJiASA0vryxChRpNANX/D81xMWGoJ8eTxz0o6M8sgVITkyVaS9IUtYKHLnzHHDk/C1qOgYBUAlfXlqWPLLb7j/8NHXcjrhJK/HDq2aIWtYaJSnPYJmkwm9O7VlyXXNa8xatKylq0GWjqRnT2ma4oOCzgGi6znQ4suJiCcXTzTR1c6l1axNpgI5/7iIOXcZQ4cQf0pNINQEShQIozxh3JpzjgcPH+HW3XsBKqEmG2OwM0ClChgRiwrqXBgUMJjBuAmMm+BgBCoDHIzDwThU50LEXw6onEDlBAxUToxOoBAFqs2O7KHBmPPdePTu1mWBoii1QMhSl8NPa5LMtaxx++491GvdtVK91l031Wvd9XS91l3312vd9V691l3Veq27cpeF6RbXOo+WboOGcCm2Xk39GBkVnR1APX25nixhIZC9DD7X0xAWGgp5XG4fYhFeiFZUdAzk3ABJPnAlPEtYqD05h6XMJGtYsgazk8god73PbrF70qjyFbKEhXo0RCKvA6/uq+RQVYa5P/4Ml7ngk6Rf1/aQ/i1uZ1XT6NGhzZ2AAH+3iYLWbt5BL129HigTAqUnXuV+yEx8T9A5IILHXQwW7SUXHutS16VrHJxpYTX5FvOhy02psMpFl73oVgeAh4+fcKvVZlcZc9gdDsRbbYiMisLuffvx94mTw0HI84zLeVQYA2dczMomF6jyKBnANc95RsBcZmITr6VHPRfbE8ZAtYVzUM6gMBXlihbB5NFfoFmjhmsBjCPAY3dP4VTiUYtZEiDzy9eWySP0141mNXpsPSbBy962hiOjonN4IughwUGQ39nnHthhIcGQs9k91Nfp8Ua0pPi/qC/XQymFmOLcNwkV58ctkdHRSOX155PXR1J4el7kdZBmvQ/rt+1E+KUrL7qz+l9+oRbKly4Z622YaM7s2RztWzS54O4Z5VBVzFm8vFMGWOlujR9fQf9gznSE4EqPNq1MhqtxwqSl7iL3HGBceK0zzpxiKvRfG1kXw+2UA6qDwe5gWL1xM5kwY84rk2bOrfXd9Fn4ZupMfDl+MuYtWjr4cURkPcY4pRxQGAdlcvpWOY2r6BdgAJhoKMgxcBDxPJAdCuLJIhz0xXacgXJx0rmqQiEMVLWjUuliGD70PbxSt84SOVFLimfV8gKvhNNX4eJ7uH2y+XQiIXFoEYkl3NDjjcuLXLesO5GTMyH5LPK3c/vN5fdNTVRGsgLia2TWNT170XLIaIJkY8H7desA2dh2G16np3+3jpfd7R8Alq5aSx89ibCksxVtCHpKoYSCgjDIdHEEBJRwcK6KBRwcVHSpM4CpDMyhQtFizZ2WuvBK0wLcKOcAY8KaJ2YcPhmO8bMW1h89fe6O8TMXXJo0d9HVBT//Gn/m0rWJDpACwpdN7oPL8XrtyejaSiBMLhwUotEg3nJQTkA5oHAxfSthWpkCi6KAMgeqly+J4UPe4fWer7XYZDL18MBrNa3wud8+JYQEBzFPutGjYtwmY8s0pNUd4K77Egk9DR4hLbi7+nI9DlVFbFympG33CHl+3KqXPDfOtn4KeKruCU97a7y5Ztxx8O9j+OOvv8Ok42CSv0mxwgXRtP5LmuXjNZXKlWb1aj8X4S7yIio6Bgt/WtUTgEezFz7r+NwFrFmzoqecwAwCBYDJTGCyUJj9zFKwKUAoFLMJ/n5mUAKYFOK8foSl7pJFjiQkolEBgJrBqAJGzX52YirKqKkQVyx+KlXgAAUDBWMQjQdOxDNCs9IhLXXnEEDCIhoV0tOdi+EAzgDKFVA5bq4QCtgdKFmkAL4Y/j/+Qq3nfvazWHqm4kGUEtKzRZthhIWExAG4pS/XExHp+dhzRiMfzMFyTDJZwkI9Hy4MDQ4GgG2eXFdPwflxi2zAiK6zlOFssz8NeHxexHXg9hrwhNmLlkGm2O2rr3NFhqpNcpefPTn6dm1/GUBPfbmeeUtWWKw2W5qH5T2N+Jygy1jxGCHZDISpsFAFVGWwx8bCbrVCkeFhIFR4rXMHwFQQLcZc64IXPmfiSiYQ97no0hcWNSHgcnxcW4c5J3EhAKUgVHjhcWdMu+hwF9qecI/I5oP0uBflHBygBFShoFRklTSZCOyxUSiSLzsWz57Kn6taZbXZZOqcCd1nKX3o+RQhwUE2APf15XquXLsBm92u+OI1f0kk/vD3xHFJPpw9QgqcJ10T5OKV60p6xCqnlpjYWNy4fUdfnChhIZ43dpLA566NpIiOicWde24veyDhmknW0vWEy9duYO3mHQVkit0kH1hBgYHo3r41B/CzJ/dmUrRoVD++aKECp9w1Rm7duYsVv23sDmCovi6N8N3uKx0+dwFzAOAkQEgngclEkTUkEC0bNsDPc2fhuXLlYbfZQE1+UDkHYyooBRSz6OsmlIMoBIxwqCKCXFjKIHA4GOKt8SJ2nHGodgeYXQUFYKLU6fhGZMw6pxwOwsBE333CWL5zTD/hteaFz+QYPwAQQsE4h6qqULkKUA7msKNO7SpYtfR7XqRQwQ2c8zSLDfWSp+YiTY5CBfJd9SSVq81ux9nwS5UAVNDXZTYnz56HFFO3nmkF8+fVFyVJoQJ5AeCwuwciRE7u3AA66cszm5Nnw7V5F5IUEI38eT0Lb0uGp8ZCP30uHIyxME/8BfLlycUAXNOXe8ucxcvhUNX+ALro61zp2KopsmUJOwkgVd0+ikLRq1PbWACn9XV6Zi9ano1znktfnkakujGUUficoBMQUEUJNJtMRIh5MLq3fw1jR3yKIvkLIibWBk4UOJgDZoXAQgjy5syJtwf0QrvmjRFgsYASBVRRnCJLFQJKKMwWs3hN5Sg8U2FiKmC3wxEfB6hC3AnEHNSciS5zyDSzBNLDnstR+n9Y/ZpzXMITQVj3oqFBiQozARq99DwmjvnCnj9f3tWc8xaZYJlrJDpJwtNGhTIlYwFc9qTH4cjJ080ANNaXZzZHT56BvOySvR+zZ82CwgXyRXjiMwAAxQsXQlhoSLgngn7k5Om8AHrpyzObIydOUxl655aKZUu7/Z5ueGpSvx4Xef2bukuCA3Fe4gB8oi/3hscRkVjyy29m2fBM9jrtK0LV3k6L6Yl7dGgTHhwU2F9frufk2fPYtueP3GkwQU9iGIKeUjiAgAB/KCYF2cJC0K9HJwzo3R2PHkfwYV9+Yz8bfhGUcpipHRZuR9E8uTD60w/x0duD0KxhQx4aEsw5OBRKQFQOhalgVhsIJzCbzPAP8APndgT6KSiSJxeK5smNQtmzoUDO7AhQCLjNCu6wA4yDgoI4JV464slGPAeRY+ty1FzEx8lvoY2hi7A0s0IQaKJo1bAehn/wDi9auOAfANpSmqmn3+0YekhwEPp0bpchS+smbtONJ0r5UiVhMZvhiWht2rHH5IlFk5HExsVhx+/783sy9WulcqVBCJkpp850CyEElcqV9kigtu3eR212u895827asSfQ3cQfAODv74cyJYtFpaaL15NryFfYtHMvAPRz19gJCPBHyeJFHAB26+u84YflvyAqOuYj2a2dpBVSq1pl5M2diz98/IQ/fPwEqV0452je6JVoAG4zT81auLS7u4xuKcSrsLvMxOdSv343YyamzP3+at7s+Qq+/2Z/0qRRPYRfvv7rl+Mnz91/8M8VHKYgTgCLhSJLUADGfPYxb9Gs8dG/jpyo/fmYCdn/Pn36Y07pO9ER0aRwvgLo2fU17N77Bw4dPwVQBVAIGBx4u1cPvNa4IQigcs6jQIh6+979oC079/qtWLeRWBmHqookCiCi5yDhdk84ZyJTnfaGAZzIhgAHoQwUKvxMFB1bNsP7b73hyJcn905K6auZaJlrqV/vu3sYyHSGNgC/ARgos1LVlA+SF1wSOmjTIjJdt6VmdWrv7XJMN1qW5ZIWhta4mC4dbtxmv3KlftseLxw5efpXub8k8fOz4Ny+LSPDQkNG+0oPxeqN29DnvY8Gyu+ebCjhO/164IuPBncEsNJT8Rk2ZgJmfL8kXp8RMTFWzJvyZ8N6dRr5yuQ19+4/RPl6TfM7VPWknO8+SWpUroCtKxZulnnfvQ6Tkqlfv5XXdrKfldmpXx89iUDZOo1hs9uPyljwJB8mNatV5puXL3ji7l5PDpvdjmoNW/vdvH13hBdzzv8JYIKMsqgnG2UF5XX7SJY/lu81h1Aqhft7AAflc4XK8LUVnvRG7Pp1yYHK5ct8Jp1BU42R+jWV3Lt3F0F+Zjp/6ni0a92UX7l269cRYyd2+/3QYZOd80DVbkeAYkLWwEB8OuQ93rhR/TOnz19+7o0Ph5NDx0/WJYS8a42PJVmC/PHdl5/ggzf7qr27dbgfGhp0m4EDILBYTChXpgSvWrnCsCqVK5irVqmYtWrlCjmaNHgpoNNrLbIWLVzwN4WCE8IBxSUNrRwrJ1ScOUKJ7GqHiEOXaF3xhDCotng0b/gKvvrsk8cF8uX9OrPF3AVPu5H+kGL+WE6usBNAd5k/Oqdc8si88IXkTVtALvnl7GB55FJQpiKtDqCaXCdUOoMFAPjQWzEHgAb1XrgG4Bd9uR6r1YaFP//6li9NEfr9spWQ96FbgWhQ7wV4MsOWKw3r1QGA/fryxJi/dGVVAAv15ZnF/GUr4FBV6k5gAaD+i89DRjt4LeYuuDY+fZaFP62CzW4vIe+ZZI+3fp3aSG0DbeXaTbh5+24fL3Pk1wSwXD4vPgdQS3aH5wdQUc4A2AFARyn2dQA8D6CbFOMol8b/Zk/EHGI619qexK97icf3W2bjc4Jeu2ZN/Dhn5uOypYvbjxw7+dn7n4x6d8+B/WOsRF3NzCaSNUcYCuXNiTEjP2Gd2rY6EX75Rvn2vQepZy9eqmoO9Ftus1uRLSgQC6Z9x5s0fOngsVPnXp75/Y9FHkdFTmIEnFAqvNvFfOhaHhpAWtvFihaOKFm8UARTbSrnDoCoYoY2oi0qGFRwbZFlkIJOCAeDCkIBqqro06UDZk8cfyvA378DgFE+IubwREAk3AvxzxRaN2lwQ/YiuL3xZi1clis+3ppiayUt2ffnYew58Fc9AL3dPZjz5s6FujVraL0gHvNi7RrInTOH2zFIiO5t89GTZ7K4O5aMICo6BvOXrMgCYIG+LjFaN2nIvT03iSBmgvJhYuPitMQuSwGU1Nfrad2kgTW1fiNzFi+HtKBTM9d8hrBq/WbcvH03J4Ac+rpU4DYls6/gc4L+WrNmqFapUqVjJ874vf/xqB8PHj92AQGW96ifmSr+FDmyB+PToe+oTRrVP3zs1LnKgz4aluXClfOf+wWY/lDt8bRonlz4ZuQw3uDluhsOHTtZf+jIr38/fubsa6DKKE7EOLjqUDVBl9Z0AmHBwciXPftGxNsumTgHVVUoMjENFfOj6ZLYJMTOK4SAgEHhKrIG+uOtPj0xZsTwhwA+ALDdh8QcXjz8iBfinylUKFMK5UqVYJ50o9++ew8zfljyGoCX9HUZCWMMoyfPAoAS0ppJllaN60NR6HjZY+IxJkVBy1frX/RUqL6aOL2uJ70d6c2E2Qvw8PETPwAN9HV65O+/FsAwfZ2XRHtyDWUmk+cuxN37D16XvVvJPlAqlSuNMiWLMwApnuRp+979OHbqbPcMnKo0VdjsdsxZvHwQAI8asR7ikROqL+BTgs45R0RUNPbu/wsfjRqNE+cvfOMXFGyyKCYQqw2F8+TAh2+/bm1Y/+Vpfx05XnPUmG+Djh79u1tgiHm4iThIjYpl8dXwj1nLZo03HD15tuUHw7+MPXb6XFeY/X5gRAngjBDCKQjgtNBdP58QAj8/C0oUKbI+xD/gkoUzWFQGP5XBj3FYVLGYOYOZMZgYg0llMDEVlDlAVRtMqgN5s4binX49MPjN/g8tFnNbAD/5mJjDi3SG6tNwQXdo2fQIgHH68sQYP2NenbPhF5PNQ53ezFn8E/746+/OAGa4ezADQPsWTQDgOIB7+jp3dGjZBAAm68sTY/ve/abFK1aX9ERI04sjJ09j+vwfw2TIndtz06FVU8guWrdZ8dwQ40VDN8P5+8QpTJz1vSKHjPLo6/W0b9mUp7a7fdbCZQRAbjl09lTw48o1JCo6xpSG+uZ2HndfwWec4rTjWLV+EybP+h5nz13az02m50CJQlQ7alQsjY8+eJvVrl79xP6jx6t8MX4yjh45UZrAcYbbY8gLtWph5McfsaqVKm7968jJJp98+Q1Oh4e3YzAtt3FmAgEII7CYLTATO779/OPorm1bDwMwRX8s4Rcv4ff9B3+1Wm2tCSFEeLNLXISZQ2SO4xD55AERx14gXx68VLdOZNYsYe0BbE3Y2DeQTnGP3Y1LSUeP7QBa+nrcelR0DKo3atPq/sNHyc6LrlG9Unn+2+LZbwQGBMzR16U3J86cQ/NuAwpJr+FB+no9jV6qg5/nTtkoHZKO6us9oX3/d5Tte/7wyPrMliWMb1w2f12p4kVb6evSm8ioaDTvNkA5efZ8G+n8lyy5cmbH4S2rbwUHBU4A8J2+3lOkU1xfAF/Icd4kyQynuHsPHqFlj4E4f/HyNgD13V3juXPmwOGtv6pBgYEBKfXSPnUuHHVbdu4NYJInWQx9ia8+ed/xVp/uQ+WxpxjpFPcpgK/1da4YTnFJcPnqNVy8em058fOvxqiicJWhSJ7cGD5ksKNe7dqvnDp3qcqwsZNw4MTJwiolp5jVRlrUr49P338/pmqlSgsO/H28ycdfjcPpC+GtOPVbrjKYhKeLmNyFgIMwEyiUJLOGFS9aBN07te/Zt2fXNX16dInp27NzVN+ene/07dn5ZN8enf7u26PT+b49Ot3q16Pzw349u0T079klZmDPbtaBPbvZBvbuHtuiaeNDWbOEVfJFMXfB05Yc92LdTCMkOAhv9u66x9N428PHT5GBQ4ZPV1XmNrVkWnLrzl10H/QhoqJjnvdEzAHgf28NgHQwSpGYA8DQQf2ZJwl4ILyoSbc3hzS/9+DRT/q69MTucKDv+5/g5Nnz2T0RcwAY1LsbgoMC96VGzF14mBKnzPQmMioaXd8YjPMXL/8kZ89LVswB4J3+PRAUGHg6pWIOYZ1DJjtKtuHvi8xfssLkUNW0anS5zeDoKyQqaJmBMzsbGFRCnldNJjNTxKQmubNlQ4F8eVRCyN/jJs0OPnTs9G/UZLlid9iUF1+ohe/nzXn4fO2aY0+cOTtg+Ohx5OSF8y3sJvPqONVu4orYr0IVOauUSBBDQf2TSnVJCIHJZIoym0yvmU2mYLPJFGo2mfKaTaaKZpOputlkKm02mfKbTaYcZpMpi9lkCjabTf5ms9nPbDYHKZQ+B+Cqfr8+hjeObj7bDenKgO6dnuTKmd3j8eL123aZBn08cqLVZnM793JacO3mLXQc8B6u3bz1GoBl+vrEaNbwZdSoUvGWnI0txdSqVpm/+nLdtzz9LS9cuUo7DXy33a07dxfp69KD+HgrXv9wOLbv+SPA067zPLlyYkD3jg88ySTmIfGenp+M4sr1m2jT600cPn5qAYBWngyVFcyfF307t4e76U2T4869+1ixdmMDORbttgHha1y+dgOrN2xNK18Zb56VmYrPCLoTSsEUAkYAxkRqVT+LGZRSy8MHjw+FX7x6mfgFtCBmM8wWM1588YXHiqJMvXTp6lcjPh+Lk2fO1+fUvNqmqoSaFRCFgVI501qCG1uyT3ytcZGa5SnApx5caUFwUCDGDPvwAIBp+rqk+HnNhmydBry37OHjJ6/p69KSw8dPoWmX/v6nzoX3kU5nbi+SsNAQjP70Aw5gJIA1+npvGTt8qCM0JHiuvjwpjp48ozTrOqDL8dPnZunr0pJ7Dx6hXb+38euGrSEe5p4HAIwd/iECAwL2ARilr0shPnVPbNy+G4079caRk6d/lpEQiRogeiZ+/ikCAvx/15d7w9wff4bVaisKoIq+zpWSxYrg8l87ceXQLvuVQ7uuXTm069yVQ7seyPfcZVGvHNrlSGKxXzm0K/7KoV1RVw7tenzl0K5HVw7tenLl0K5oudy5cmjX4SuHdm28cmjXweqVyns0/Dd70bIXZIhcakk2P4Qv4XuCTgjkaLSc6UwKOwdUleVSHQjj1ASqmKAoZphNlnjO+dnLl6/h4J9HahFuWcXsRFEIBcAQGhQAi0JEWlZok6yQf7u3GyTHU3Oy2jZ79UbH1s32eiMMu/f/6V+vdddfftu8vV1a3xNWmw1jpsxCsy79Kt26c3e/DMPy6Hx+9fH7KFwg/xAAP+jrUkLRQgXsn//vvf954w9x9cZNU+POfQZ+N3P+bLvD4dFxe8Mv6zbhxdad8cdff//gTS9E17Yt0bpJwxOJ+cCkglhfsMbCL19F1zc/QNc3P2h978Gj4zJe26Nz/0avLmhQ7wUO4GV9nafExMZi0c+/ZpG+BMl+bp/O7ZAlLHRMWGhIgbDQkMJhoSFlwkJDcoaFhljCQkOoy2IKCw0xJ7FYwkJDAsJCQ0LDQkOyhYWGZA8LDckaFhoSIpe8YaEhNcJCQ5qFhYbU7tu1Q0VP8iUcOnaS7DnwVz8AjfR1XpLsOfAl0vThlRZQAlCn/SwsdJEQBqAUYZQyEyWMEKYKHzSQrAA6OxgrZfLz68jAQwkAZnegwQu18fkH76B21crgqgoQMbUppDPbfxxvHlxPzQUNYYmuKJQ/31uedr1DjG2TXu/8b2Wnge8dPnD4aFV9vbc4VBXLV6/DK227m76ZNreZzOqVrLXjSotGr6B7+9Z3ANxJy1Cq3p3aRjZt8FIRfXlyxMdbyVcTZwys37bHyZVrN3VU1dQbsr8fPIz2/d5G/w+GZbl3/2GknCbTo+usaKECGP3pkBgABwDs0Nengsi0PNfewBjDzn0H0eOtD/FCsw6BG7fvXgBglTcWZuXyZTByyDuQGRy9ub//wdJVa/Hg0ePm7rLChQQHoWvblg4AJ1MSfZFS2rVofDFPrpzrPLm/Zy1cVkUmwUoNqb/gMwifE3SIu5pTDoDL3G4KBSEEiqIQxURAGQNlABgH54wCsKhMdahQrUxmaCOMoWe7NmjX7FWUKlbYaaE7fbw8enQ803hzw7u9cXyJrGGhWDRt/JIsYaHv6+vcsWXX71Wadul3uGWPgX/OX7Ki9O273j2nTpw5h7FTZ6N20/bBb/5v5OAz5y/aAKz3VKwAoGqFcpg+dhSXYXgejbV7w4yxox5XKlfa65nVTp49X27AkGHLn2/e4dY30+a+LmeJ85ibt+9i7o8/oVnX/mjZY2CJ7Xv335ZpQEM8PT/ZsoRh4dRvEBYackBmMExLKso0pOlOVHQMDh8/hR9XrsHrQz9D2RebBLftM2jcuq07Yx2qGgOgjzfP55LFimD57Enw9/f7IjVhpqrKMHfxT4p0hkt2vL5T6+YICw35wFMHxrTCz2JBz45tdngy1LJ5516cu3CphTeN6UTwOUfJpPCZsDWN7+bMwTezvr+iMr9CdrudEEc86tesginjvuQhQcFo0qEvTty4RfzMClh8LEYMflMd/Ea/v9Zv3vZe33eHDHRQ/36EUDhUB1YvnIUaFcvaRk+YZJ2zdIUfMQVYCFNgpsCkrz/hHVs3/xTAWP0xPOvIsLVr7sJzZCjGNgAtUvOQyCz2HPirXOfXB4+Mi4vvqK/zFEopypYsHl2+TMmPypQotjZ7tqyRwUGBtgA/PzU6JpZHRceQW3fvWc6EXww8ceZczes3b48AUMNTgdJTsmhhrP1xDs+dM8cnnsbVp4Tbd+8Ftuzx+psXr1z7Vl/nDYXy53NULFtqR9lSJSbmy53zj5Dg4OigwAAWZ7UiKjoGDx89xpnwizh97kLg6fMXWsj83snOp50UQYGB+GnOJF6nZvXfZX7wNEOGrY2Ss4Rl19e7Ur1SeW6xWB7Jbu17cmw7r0x9zAE8kNa+Ij3EwwD4x8dbaXRMTEBkdEyJu/cfvCid1gJTci5cKVwgP9YsmonCBfJ/DmBMau7VNZu2ofe7HzUHMNdd7Pkf635mZUsV7+9p9ERacufefVRp0Kqr1Wpb7K7h07tTW0z8cliflAxdybC1j+V5TRJfCVvzOUGfMGcOxs1acIXxwEI2q5UQNR4Nnq+GyaO/4GHBIWqjDr2Uk9evEn+zH1h8PIYPHqS+/0bfI+s2bf207+AhbzmUgNbgFCqzYd3ieahWvnT0199NeTLrx+VZiSUwSOEKzETFpNHDeMdWLQxBT4anKQ49KdZu2VFhwJBho6xWWzt9na9RuEB+rPp+Oi9WuOBIAF/q69Oa8MtXg9v1feud6zdvj9bX+Rr+/n5YMHEMmjZ46SCA2vr61CIF/WsAb6RmIpOMpkzJ4lg8fTxKFCk8V05Mk6okKM269sf+Q0c6y9SySTY06tetjV8WTP9RXqfeddWkEW/8b0S5n1avHyV9DJIkIMAfR7evHZ8rR7bvPI2g0JCC/jaAqfo6V3xF0JNt2WQiBBDe5to7IiY7c4BzEMZBOMCZNkM5VEKIgxBqFysDAIeJUgCEUEIUUFCAgQivOG27/zKefn/iw9eJW1q+Wv/kqgXTP8qdM8difZ0vUataZWxaPp8XK1zwq4wQc4jegOhNy+bPqFG5wgh9nS+RN3curP5hJpo2eOloOky84YrVi/si02nVuAE2L1+AEkUKt5c9C6kS84N/H8P+Q0eqA3g9OTEHgH5dO3AA+zJLzAGgf9cOpwFscPebxcXFY/7Sn4emIvthWsWzpzs+96AmhAIgwq1dzDQu5hnnACGwUg5GGOHaoVNKOIB4EBLFgQiAg3MVHBxEUUAARiixU5AExwYh6OC+1j2RsXjq/MOfJqeQxHjhuWoXNy1f8HHFsqXn6et8gY6tm2H1DzMdeXLlHAMgQ8U1X57cEb8tmj2lbfPGHiXkyWiqViiHzcsX8FrVKp8EUNVL3w9v8flc7pAW58gh7+CHKeN4aEhweRkGmepx3tmLlgFAYXfDGcWLFELjV+qdBnBNX5eR1KhSEbWrV7nnyVzpPyz/BXFx8f4pDEHTpon2eXxO0AEOAsaJTAADUDFNqZiT3CYsa+nYJpSZA7BTSm0ArJpGExBQsR0DCBNhakSka0227fmfwdOwLvY0POTcUaRg/lubls8f+Hbf7mPMJpNPNORy5cyOaWNGYvb4L2P8/f1Gp8HkIikiIMA/Yt6Er8dO/vqzF3Nky+oTjTeL2YzBr/fG+iVzowvmzzveG2/vVBDn643XVo0bYN/anzD49d7nCCGl0yqpzqWr17F284560schWV3o1aktFIXOldZxptK/W4eNnmQJvPfgEZb9um6a9Afyllz6Al8l2R8u05Dd4kLcXTpUCOI5uMqchjXXcsDbQaBywKHlgSOAyAwnu9cJqJB5QkCfnuQv6Ymngg53XVpPC4EBAfzLj9//dOuKhU2fq1rpT319RtK1bUvsW/sTurVrtVCO2Y7Ur5OREELQs0Ob3/et+7lQx9bNpuvrM5Lna1TFjlWLMXLIO/cCAvyLAvhIv0468Tg1qVLTk7q1qmPV9zOwcOo3rGihAnUAlAEQrl8vpcxZvBwOVQ2Vjn1JEhwUiG7tWtl9pZHfqklDXjB/XqsnjoCzFy8PYIwF+KzupQE+98UICKg0vEX+dQ6VMy3BjF2Fg4mYNmduGA7ADg47CByJW99ibyDyrwG8yM/8VI+hJ0bl8mU2b1w6v9b8SWOm1qhSMcMeTCZFQdtmr2LbykV8+thRO3Nky1pOZgBLdXdpWpErR7abs8d/+fbm5Qsat27SMJLSjPvpa1WrjB+mjMO6H+dYy5cu2V/O8vVAv146ciS1s5OlJcFBgejV8TXsXr0UaxfPiX6lTq36cjzXqyl03fE4IhJLV60NAlDQ3dh5h5ZNkS1L2HwAq/V1mYHZZELvTm2XeeJ3cv7iZWzYvns2gFf1dW44pi/wVTLubvUQrUNdGtQgALjqtMRtTIyoJ1junHAADs65Ck5tCca9aBDILjRVmPPSaicidc1/3ErPoS/4L6EoFG2bvfru1p9/MK9ZNGtYi0av3PP399OvlibkypENA3t0xsFNv/D5k8YcqV6p/Etyxqwz+nV9hZrVKm/5Ycq4sAMbVzbu163DpZzZ08fxOyDAH62bNMTaxXOwafkC3rpJw0GUUn8A8/XrZgCOzO6NKlqoAPp0aY9F08bj9N5NmPTV8L2VypV+To7j7tSvnxb8sPwXREXHvOBJyuS+XdtzABcB3NTXZRY9OrSJCwjwj/Dkt5u1cFmIu/j6REg2fM+FTBcUnxN0LqcjBaQJTpx51zkhiKAgNsKl2gPgYsiLcYgud7mqbAAQzThXCQETw+hyf/9pfzjAixmEnokx9OSoV/u50Yunf5snfP+2j76fPO52l9da8Ly5Uz5sRilFmZLF8Xbf7li7eA5O790cNe6zoXOKFS4YCKAagL36bXyVkkULb/l25MfFT/++qd6aRbP+GNSnG0qXKIbUWO758uRG17YtsWjaeITv34ofpoy7X7dW9bLyeTRTv34GkiMFD3uPsZjNyJ41C4oUzI8KZUqhTs3q6NauFUZ++A6WzPgOh7b8ir+3rWETPv9kX8tX678SEhxEpYPaIf2+0gqb3Y75S1eEyZj4ZH/Ul56viQplSk1LSTx3epIzezZ0aNEk3JPZCPf9eRh//n1sKIDK+rpk8CZkN1M94n0vDn3WHHwzc95lTgIK2x2MQLWiXs3KmDrmc5YlJHTzq227VTt59WaugAB/Yo+NwYghb8cPfr3vug3bdg7t+e7QvnZi+oyCgzms2PnLMpQpXuTB2Ekzbs/8cXlBrvhnUYgJZu7A5K8/Ze1bNfs0PZN3+DjFAfwoPYcVOXYYL19rk0CEy4QKS3TbPusoAPrcu//ws9PhFwqeOX+RXL1xE5FR0YiOiUVUdAysNhsCAwMQGhyE4KAgZAkNQcliRVC2ZHGULVWcBwUGWgHslo5uh/Uf8BTjB6BLdEzssDPnLxQ/c+ESuXDpCp5ERiEqOhpR0TGIjYuHn8WCkOAgBAcFIiw0BIUL5EfZUsVRtmQJ5MqRDfLh+7ZM35qenuvekBXADADNZcKXeJl696ZLSJgCwOzy10/+NclFm5bZVRy5XJhLj6FNetVfBLBdTrWcWVZvUdll3VEevyp9bGzyu1nk6z3yeZmmXf5pBAHQWvqilJbzAhyRvWD+UsBLyefcFDmnwn39TpKgGoCNAHLK3zEawHV5fRSQiYgcADYB6OzJeH564XOC/t3M2ULQaWBhu0MlYDa8XLMqpo4exUKDQzY2atet5ulrN3L4+/sTNS4GIz54x/re6323bNi+a3Cv94b2tXHTMBMApsZj56plKFW08INxk2bcmbH4p4LcHBBmJgoUZsWUr4ezdv9tQTfwjoIA3pQ5x3O7tMRVAFFSmL4B8Puz3qORCNkBNJPnpgqAIPmAtcsx6dOyUbhBjon71kPHwOAZIdkulsyAcy6GvwkRg+UAFCpyuXPOohnnKkBAueatLtahAAcnDhAFhJqgELENQEAURcz6AoASDkqM0DUDr7kuJ6soIK0WzQozSy/1ZgB2/QfFHAAeAlgsZ7XKKa3bAOl4WUA6IS2UFpEh5gYG6YTPCbqUYHA5MxohFESM13EQ8pCA202MQuEmUE5lrLroziIEjIBACz8njAOADQRRoHBA+rhTGb7ma70TBgYGBgYGKcUHBZ2AS991DiITxsnEMoREEyrEXrPghZM7FBDCCIhdc5cjlMDBGQDYCCFRlBA7gdwX5f91D3cDAwMDg2cMnxN0LrrdVYhUr5rJDohwtb8JwX2Rhp2LGDfRg6cSQmMBPHJa9aBgYt5mVaSGheqyL6Pnz8DAwMDgmcL3BJ0zgHMHATglJhBOoaoisQwIYjhBjJBiIoLVxEi7wpmDcGbn4CrACQhTwEWXO+GcUw4OTmUWWGHGO1sDBgYGBgYGTzs+I+jCGY6Dg0OhJMpsUriFmGCCAqJyIfKEXLGYzUctigUmxQ+KYoKiUAbACsI5JSqjhEMhBCbFDEooCGA3URpjoopdIRwK5aAEoASqD4XLGBgYGBgYpAqfEXQNrjJYo6Mc1uhIxEdHwBobCYctDpxzO2PsXvSTh2fiox4jLvoJbHHRIIyZCCHZgwMDs8RHReeMi4hAdOQTREU8BOcq50CU3Wq9FvXwQUzM44eIi46ENToazK7SzE4CYGBgYGBgkFYoo0aN0pdlKhERT2C32VqWL1uqRKF8uZUi+XOhcrlSeKFWzUjO2YTLVy/7F8iXt0eZEoVJ3hxhqFmjur1CubInrDbbort37/vnzZ2rU8G8OWj+3NnQqX3bqNCQ4F/vP3gw0c9iylKudLE6ZUsWJ/lz5kTjhq88zpc37wYAhw0HOQMDAwODpx2fSyzDGAMACwdZqDK1ATg3EULOmRTlYwD7OBAGYAhn/DVVdfiDkMMWs3kW5/ygqqolVcY/Y0xtDIAF+PtvBvAJgPMAgjjnLUDIO0xVy1BK/yCEjJYJQQwMDAwMDJ5qfE7QDQwMDAwMDLzH58bQDQwMDAwMDLzHEHQDAwMDA4NnAEPQDQwMDAwMngEMQTcwMDAwMHgGMATdwMDAwMDgGcAQdAMDAwMDg2cAQ9ANDAwMDAyeAQxBNzAwMDAweAb4P4pw25fhg9FXAAAAAElFTkSuQmCC" alt="FOODAI Logo"
-          class="h-10 w-auto object-contain rounded-lg hover:scale-105 transition-transform duration-300">
-        <span class="text-xl font-bold tracking-tight text-white font-heading">FOOD<span
+          class="h-8 sm:h-10 w-auto max-w-[130px] sm:max-w-none object-contain rounded-lg hover:scale-105 transition-transform duration-300">
+        <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-heading">FOOD<span
             class="text-brand-lime">AI</span></span>
       </a>
 
@@ -127,19 +134,20 @@
       </nav>
 
       <!-- CTA Nav -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2.5 lg:gap-3 shrink-0">
         <a href="#vendedores"
-          class="inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-brand-emerald rounded-xl transition-all duration-300">
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-brand-emerald rounded-xl transition-all duration-300">
           Ser Vendedor
         </a>
         <a href="#menus-finde"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl hover:opacity-95 transition-all duration-300 shadow-md shadow-brand-emerald/15">
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-xs font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl hover:opacity-95 transition-all duration-300 shadow-md shadow-brand-emerald/15">
           Pedir para el Finde
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="lg:hidden text-zinc-400 hover:text-white focus:outline-none"
+      <button id="mobile-menu-btn"
+        class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-zinc-800/80 bg-zinc-900/60 text-zinc-300 hover:text-white focus:outline-none shrink-0"
         aria-label="Abrir menú">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -149,96 +157,96 @@
     </div>
 
     <!-- Mobile Nav Overlay -->
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-zinc-900 bg-brand-dark px-6 py-6 space-y-4">
-      <a href="#como-funciona" class="block text-zinc-400 hover:text-white transition-colors">Cómo Funciona</a>
-      <a href="#menus-finde" class="block text-zinc-400 hover:text-white transition-colors">Menús del Finde</a>
-      <a href="#vendedores" class="block text-zinc-400 hover:text-white transition-colors">Red de Vendedores</a>
-      <a href="#contacto" class="block text-zinc-400 hover:text-white transition-colors">Contacto</a>
-      <div class="pt-2 space-y-3">
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-zinc-900 bg-brand-dark px-4 sm:px-6 py-5 space-y-1">
+      <a href="#como-funciona" class="flex items-center min-h-[44px] text-base text-zinc-300 hover:text-white transition-colors">Cómo Funciona</a>
+      <a href="#menus-finde" class="flex items-center min-h-[44px] text-base text-zinc-300 hover:text-white transition-colors">Menús del Finde</a>
+      <a href="#vendedores" class="flex items-center min-h-[44px] text-base text-zinc-300 hover:text-white transition-colors">Red de Vendedores</a>
+      <a href="#contacto" class="flex items-center min-h-[44px] text-base text-zinc-300 hover:text-white transition-colors">Contacto</a>
+      <div class="pt-3 space-y-3">
         <a href="#menus-finde"
-          class="block w-full text-center py-3 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl">
+          class="flex items-center justify-center w-full min-h-[48px] px-4 py-3 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl">
           Pedir menús para el finde
         </a>
         <a href="#vendedores"
-          class="block w-full text-center py-3 text-sm font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-brand-emerald rounded-xl transition-colors">
+          class="flex items-center justify-center w-full min-h-[48px] px-4 py-3 text-sm font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-brand-emerald rounded-xl transition-colors">
           Ser vendedor independiente
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
 
     <!-- Hero Section -->
-    <section class="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+    <section class="py-10 sm:py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
       <!-- Info Column -->
-      <div class="lg:col-span-7 space-y-8">
+      <div class="lg:col-span-7 space-y-6 sm:space-y-8 min-w-0">
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-xs font-medium text-brand-emerald">
-          <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
-          COCINA COOPERATIVA · SAN SALVADOR DE JUJUY
+          class="inline-flex max-w-full items-center gap-2 px-3 py-1.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-[11px] sm:text-xs font-medium text-brand-emerald leading-tight">
+          <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse shrink-0"></span>
+          <span class="break-words">COCINA COOPERATIVA · SAN SALVADOR DE JUJUY</span>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-white font-heading">
+        <h1 class="text-[2rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] sm:leading-[1.05] text-white font-heading break-words">
           Almuerzos ejecutivos de <span
             class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald to-brand-lime">fin de semana</span>,
           cocinados solo bajo pedido.
         </h1>
 
-        <p class="text-lg text-zinc-400 leading-relaxed max-w-2xl">
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
           Cada semana abrimos <strong class="text-zinc-200">preventa de lunes a viernes</strong> con
           <strong class="text-zinc-200">2 menús ejecutivos completos</strong> (plato principal + pan + postre). Cocinamos exactamente lo reservado en nuestra cocina cooperativa y <strong class="text-zinc-200">entregamos sábados y domingos</strong> en San Salvador de Jujuy.
         </p>
 
         <!-- Bullet List -->
-        <div class="space-y-3.5">
-          <div class="flex items-center gap-3">
+        <div class="space-y-3">
+          <div class="flex items-start sm:items-center gap-3">
             <div
-              class="flex-shrink-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
+              class="flex-shrink-0 mt-0.5 sm:mt-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Preventa Lun a Vie · 2 menús ejecutivos frescos y rotativos cada semana</span>
+            <span class="text-sm font-medium text-zinc-300 leading-snug">Preventa Lun a Vie · 2 menús ejecutivos frescos y rotativos cada semana</span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-start sm:items-center gap-3">
             <div
-              class="flex-shrink-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
+              class="flex-shrink-0 mt-0.5 sm:mt-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Menú completo (principal + pan + postre) con promo por combo Sáb + Dom</span>
+            <span class="text-sm font-medium text-zinc-300 leading-snug">Menú completo (principal + pan + postre) con promo por combo Sáb + Dom</span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-start sm:items-center gap-3">
             <div
-              class="flex-shrink-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
+              class="flex-shrink-0 mt-0.5 sm:mt-0 w-5 h-5 rounded-full bg-brand-lime/10 flex items-center justify-center text-brand-lime">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Red comercial abierta: sumate como vendedor independiente y cobrá comisiones escalonadas</span>
+            <span class="text-sm font-medium text-zinc-300 leading-snug">Red comercial abierta: sumate como vendedor independiente y cobrá comisiones escalonadas</span>
           </div>
         </div>
 
         <!-- Doble CTA Diferenciado -->
-        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
           <a href="#menus-finde"
-            class="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm sm:text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:from-brand-emerald/90 hover:to-brand-lime/90 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
+            class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:from-brand-emerald/90 hover:to-brand-lime/90 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02] text-center">
             <span>Pedir menús para el finde</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
             </svg>
           </a>
           <a href="#vendedores"
-            class="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm sm:text-base font-semibold text-white bg-zinc-900 border border-brand-emerald/40 hover:border-brand-lime rounded-xl transition-all duration-300 hover:bg-zinc-900/80">
+            class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white bg-zinc-900 border border-brand-emerald/40 hover:border-brand-lime rounded-xl transition-all duration-300 hover:bg-zinc-900/80 text-center">
             <span>Sumarme como vendedor independiente</span>
           </a>
         </div>
       </div>
 
       <!-- Graphic Column -->
-      <div class="lg:col-span-5 relative">
+      <div class="lg:col-span-5 relative mt-2 mb-4 sm:my-0 min-w-0">
         <!-- Frame Glow -->
         <div
           class="absolute inset-0 bg-gradient-to-tr from-brand-emerald/20 to-brand-lime/20 rounded-3xl blur-2xl opacity-60">
@@ -251,33 +259,33 @@
 
           <!-- Floating Metrics Badge 1 -->
           <div
-            class="absolute -top-4 left-2 sm:-top-6 sm:-left-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float">
-            <div class="w-10 h-10 rounded-xl bg-brand-emerald/10 flex items-center justify-center text-brand-emerald">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="absolute -top-3 left-2 sm:-top-6 sm:-left-6 max-w-[calc(100%-1rem)] bg-zinc-900/90 border border-zinc-800/80 px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 sm:gap-3 backdrop-blur-md animate-float">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-emerald/10 flex items-center justify-center text-brand-emerald shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                 </path>
               </svg>
             </div>
-            <div>
-              <p class="text-xs text-zinc-400 font-medium">Pedidos de la Semana</p>
-              <p class="text-sm sm:text-base font-bold text-white font-heading">Preventa Lun–Vie</p>
+            <div class="min-w-0">
+              <p class="text-[11px] sm:text-xs text-zinc-400 font-medium leading-tight">Pedidos de la Semana</p>
+              <p class="text-xs sm:text-base font-bold text-white font-heading leading-tight">Preventa Lun–Vie</p>
             </div>
           </div>
 
           <!-- Floating Metrics Badge 2 -->
           <div
-            class="absolute -bottom-4 right-2 sm:-bottom-6 sm:-right-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float-delayed">
-            <div class="w-10 h-10 rounded-xl bg-brand-lime/10 flex items-center justify-center text-brand-lime">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="absolute -bottom-3 right-2 sm:-bottom-6 sm:-right-6 max-w-[calc(100%-1rem)] bg-zinc-900/90 border border-zinc-800/80 px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 sm:gap-3 backdrop-blur-md animate-float-delayed">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-lime/10 flex items-center justify-center text-brand-lime shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M5 13l4 4L19 7">
                 </path>
               </svg>
             </div>
-            <div>
-              <p class="text-xs text-zinc-400 font-medium">Entregas Sáb y Dom</p>
-              <p class="text-sm sm:text-base font-bold text-white font-heading">Producción a Medida</p>
+            <div class="min-w-0">
+              <p class="text-[11px] sm:text-xs text-zinc-400 font-medium leading-tight">Entregas Sáb y Dom</p>
+              <p class="text-xs sm:text-base font-bold text-white font-heading leading-tight">Producción a Medida</p>
             </div>
           </div>
         </div>
@@ -285,27 +293,27 @@
     </section>
 
     <!-- Cómo Funciona Section (3 Pasos) -->
-    <section id="como-funciona" class="py-24 border-t border-zinc-900">
-      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+    <section id="como-funciona" class="py-16 sm:py-20 md:py-24 border-t border-zinc-900">
+      <div class="text-center max-w-2xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-16">
         <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Simple y Sin Desperdicios</h2>
-        <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
+        <p class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-heading">
           Cómo Funciona Foodai cada Semana
         </p>
-        <p class="text-zinc-400">
+        <p class="text-sm sm:text-base text-zinc-400">
           Una forma práctica y ordenada de resolver tus almuerzos del fin de semana en San Salvador de Jujuy, con comida recién hecha y sin desperdicios.
         </p>
       </div>
 
       <!-- 3 Pasos Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
 
         <!-- Paso 1: Preventa -->
         <article
-          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between">
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-5 sm:p-7 lg:p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center group-hover:scale-110 transition-transform">
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
@@ -320,13 +328,13 @@
             <p class="text-zinc-400 text-sm leading-relaxed mb-5">
               Elegí entre los <strong class="text-zinc-200">2 menús ejecutivos de la semana</strong> (plato principal + pan + postre) y reservá tus almuerzos antes del horario de corte del viernes.
             </p>
-            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3">
+            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3 leading-relaxed">
               🗓️ <strong>Horario de corte:</strong> Viernes 18:00 hs. Reservás fácil desde esta web o a través de un vendedor independiente.
             </p>
           </div>
-          <div class="pt-6">
+          <div class="pt-5 sm:pt-6">
             <a href="#menus-finde"
-              class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
+              class="min-h-[44px] text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
               Ver los 2 menús de la semana &rarr;
             </a>
           </div>
@@ -334,11 +342,11 @@
 
         <!-- Paso 2: Producción a Medida -->
         <article
-          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-lime/50 flex flex-col justify-between">
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-5 sm:p-7 lg:p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-lime/50 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-brand-lime/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform">
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-lime/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -353,13 +361,13 @@
             <p class="text-zinc-400 text-sm leading-relaxed mb-5">
               Con los pedidos confirmados, <strong class="text-zinc-200">nuestra cocina cooperativa prepara exactamente lo reservado</strong>, cuidando la frescura de cada ingrediente y evitando sobrantes.
             </p>
-            <p class="text-xs text-brand-lime font-semibold bg-brand-lime/5 border border-brand-lime/15 rounded-lg p-3">
+            <p class="text-xs text-brand-lime font-semibold bg-brand-lime/5 border border-brand-lime/15 rounded-lg p-3 leading-relaxed">
               ♻️ <strong>Cero Desperdicio:</strong> Al concentrar la producción en 2 menús por semana, aseguramos materia prima fresca y precios accesibles.
             </p>
           </div>
-          <div class="pt-6">
+          <div class="pt-5 sm:pt-6">
             <a href="#menus-finde"
-              class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
+              class="min-h-[44px] text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
               Elegir mi menú de la semana &rarr;
             </a>
           </div>
@@ -367,11 +375,11 @@
 
         <!-- Paso 3: Entrega Sábado y Domingo -->
         <article
-          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between">
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-5 sm:p-7 lg:p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform">
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-emerald/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4">
@@ -386,13 +394,13 @@
             <p class="text-zinc-400 text-sm leading-relaxed mb-5">
               Recibí tus almuerzos listos sábado y/o domingo al mediodía en San Salvador de Jujuy. Elegí cómo retirarlos o recibirlos con total transparencia.
             </p>
-            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3">
+            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3 leading-relaxed">
               🛵 <strong>Envío, Retiro y Combo:</strong> Retiro sin cargo en nuestro punto de entrega, envío a domicilio según barrio y <strong class="text-white">promo especial por combo Sáb + Dom</strong>.
             </p>
           </div>
-          <div class="pt-6">
+          <div class="pt-5 sm:pt-6">
             <a href="#contacto" onclick="selectInterest('menu_finde', false)"
-              class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
+              class="min-h-[44px] text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
               Reservar mi almuerzo &rarr;
             </a>
           </div>
@@ -402,31 +410,31 @@
     </section>
 
     <!-- 2 Menús Ejecutivos del Fin de Semana Section -->
-    <section id="menus-finde" class="py-24 border-t border-zinc-900">
-      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+    <section id="menus-finde" class="py-16 sm:py-20 md:py-24 border-t border-zinc-900">
+      <div class="text-center max-w-2xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-16">
         <div
           class="inline-flex items-center gap-2 px-3 py-1 bg-brand-lime/10 border border-brand-lime/20 rounded-full text-[11px] font-mono font-semibold text-brand-lime uppercase tracking-wider">
           Preventa Abierta · Lun a Vie
         </div>
-        <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
+        <p class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-heading">
           2 Menús Ejecutivos del Fin de Semana
         </p>
-        <p class="text-zinc-400">
+        <p class="text-sm sm:text-base text-zinc-400">
           Cada menú ejecutivo incluye <strong class="text-zinc-200">plato principal + pan + postre</strong>. Elegí tu preferido para sábado, domingo o combiná ambos en promo.
         </p>
       </div>
 
       <!-- Grid Modular 2 Tarjetas (Menú 1 y Menú 2) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
         <!-- EDITABLE: Menú 1 -->
         <article
-          class="relative bg-zinc-900/35 border border-zinc-800/80 hover:border-brand-emerald/60 rounded-3xl p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group">
+          class="relative bg-zinc-900/35 border border-zinc-800/80 hover:border-brand-emerald/60 rounded-3xl p-5 sm:p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group min-w-0">
           <div
             class="absolute top-0 right-0 w-40 h-40 bg-brand-emerald/10 blur-3xl rounded-full pointer-events-none -z-10">
           </div>
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
               <span class="px-3 py-1 bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30 text-[11px] font-mono font-bold uppercase tracking-wider rounded-full">
                 Menú 1 · Clásico
               </span>
@@ -452,41 +460,41 @@
               </figcaption>
             </figure>
 
-            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-heading mb-2 leading-snug break-words">
               Suprema a la Napolitana con Puré Cremoso
             </h3>
-            <p class="text-xs text-zinc-500 font-mono mb-6">
+            <p class="text-xs text-zinc-500 font-mono mb-5 sm:mb-6">
               Menú de esta semana · Cocinado bajo pedido en Jujuy
             </p>
 
             <!-- Composición Modular -->
-            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5 mb-6">
+            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6">
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Plato principal:</strong> Suprema de pollo gratinada con salsa casera, muzzarella y puré de papas cremoso.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Plato principal:</strong> Suprema de pollo gratinada con salsa casera, muzzarella y puré de papas cremoso.</p>
               </div>
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Panificado:</strong> Pan artesanal casero del día incluido.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Panificado:</strong> Pan artesanal casero del día incluido.</p>
               </div>
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Flan casero con dulce de leche o postre fresco del día.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Postre:</strong> Flan casero con dulce de leche o postre fresco del día.</p>
               </div>
             </div>
 
             <!-- Precio y Promo Combo -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+              <div class="min-w-0">
                 <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio por almuerzo (sin envío)</p>
-                <div class="flex items-baseline gap-2 mt-1">
-                  <span class="text-4xl font-extrabold text-white font-mono">$12.500</span>
+                <div class="flex flex-wrap items-baseline gap-2 mt-1">
+                  <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tabular-nums">$12.500</span>
                   <span class="text-xs text-zinc-400">/ almuerzo</span>
                 </div>
               </div>
-              <div class="bg-brand-lime/10 border border-brand-lime/25 rounded-xl px-4 py-2.5">
+              <div class="bg-brand-lime/10 border border-brand-lime/25 rounded-xl px-3.5 py-2.5 sm:px-4">
                 <p class="text-[11px] font-bold text-brand-lime uppercase tracking-wider">Promo Combo Sáb + Dom</p>
-                <p class="text-xs text-zinc-200 font-mono mt-0.5">$23.000 por 2 almuerzos <span class="text-brand-lime">(ahorrás $2.000)</span></p>
+                <p class="text-xs text-zinc-200 font-mono mt-0.5 break-words">$23.000 por 2 almuerzos <span class="text-brand-lime">(ahorrás $2.000)</span></p>
               </div>
             </div>
           </div>
@@ -494,15 +502,15 @@
           <!-- Botones Acción Menú 1 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <button type="button" onclick="selectWeekendMenu('Menú 1 — Suprema a la Napolitana ($12.500)', 12500)"
-              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+              class="w-full min-h-[46px] py-3 px-4 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
               Reservar en Formulario
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </button>
             <a href="https://wa.me/5493880000000?text=Hola%20Foodai!%20Quiero%20reservar%20el%20Men%C3%BA%201%20del%20fin%20de%20semana%20(Suprema%20a%20la%20Napolitana%20-%20%2412.500)."
               target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+              class="w-full min-h-[46px] py-3 px-4 text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
               Consultar por WhatsApp
             </a>
           </div>
@@ -510,16 +518,16 @@
 
         <!-- EDITABLE: Menú 2 -->
         <article
-          class="relative bg-zinc-900/40 border-2 border-brand-emerald/35 hover:border-brand-emerald/80 rounded-3xl p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group">
+          class="relative bg-zinc-900/40 border-2 border-brand-emerald/35 hover:border-brand-emerald/80 rounded-3xl p-5 sm:p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group min-w-0">
           <div
-            class="absolute -top-1 -right-1 bg-brand-lime text-zinc-950 text-[10px] font-extrabold font-mono uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl shadow-md">
+            class="absolute -top-1 -right-1 bg-brand-lime text-zinc-950 text-[9px] sm:text-[10px] font-extrabold font-mono uppercase tracking-widest px-3 sm:px-4 py-1 sm:py-1.5 rounded-bl-2xl rounded-tr-3xl shadow-md">
             ESPECIAL DEL FINDE
           </div>
           <div
             class="absolute top-0 right-0 w-40 h-40 bg-brand-lime/10 blur-3xl rounded-full pointer-events-none -z-10">
           </div>
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pr-28">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-5 sm:pt-0 sm:pr-36 mb-5 sm:mb-6">
               <span class="px-3 py-1 bg-brand-lime/15 text-brand-lime border border-brand-lime/30 text-[11px] font-mono font-bold uppercase tracking-wider rounded-full">
                 Menú 2 · Especial
               </span>
@@ -545,41 +553,41 @@
               </figcaption>
             </figure>
 
-            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-heading mb-2 leading-snug break-words">
               Bondiola Braseada con Batatas Asadas
             </h3>
-            <p class="text-xs text-zinc-500 font-mono mb-6">
+            <p class="text-xs text-zinc-500 font-mono mb-5 sm:mb-6">
               Menú de esta semana · Cocinado bajo pedido en Jujuy
             </p>
 
             <!-- Composición Modular -->
-            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5 mb-6">
+            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6">
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Plato principal:</strong> Bondiola en cocción lenta a la cerveza negra con batatas rústicas al horno y criolla.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Plato principal:</strong> Bondiola en cocción lenta a la cerveza negra con batatas rústicas al horno y criolla.</p>
               </div>
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Panificado:</strong> Pan casero recién horneado incluido.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Panificado:</strong> Pan casero recién horneado incluido.</p>
               </div>
               <div class="flex items-start gap-3">
-                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
-                <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Mousse de chocolate artesanal o ensalada de frutas frescas.</p>
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300 leading-relaxed"><strong class="text-white">Postre:</strong> Mousse de chocolate artesanal o ensalada de frutas frescas.</p>
               </div>
             </div>
 
             <!-- Precio y Promo Combo -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+              <div class="min-w-0">
                 <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio por almuerzo (sin envío)</p>
-                <div class="flex items-baseline gap-2 mt-1">
-                  <span class="text-4xl font-extrabold text-white font-mono">$14.000</span>
+                <div class="flex flex-wrap items-baseline gap-2 mt-1">
+                  <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tabular-nums">$14.000</span>
                   <span class="text-xs text-zinc-400">/ almuerzo</span>
                 </div>
               </div>
-              <div class="bg-brand-emerald/10 border border-brand-emerald/30 rounded-xl px-4 py-2.5">
+              <div class="bg-brand-emerald/10 border border-brand-emerald/30 rounded-xl px-3.5 py-2.5 sm:px-4">
                 <p class="text-[11px] font-bold text-brand-emerald uppercase tracking-wider">Promo Combo Sáb + Dom</p>
-                <p class="text-xs text-zinc-200 font-mono mt-0.5">$26.000 por 2 almuerzos <span class="text-brand-lime">(combinables)</span></p>
+                <p class="text-xs text-zinc-200 font-mono mt-0.5 break-words">$26.000 por 2 almuerzos <span class="text-brand-lime">(combinables)</span></p>
               </div>
             </div>
           </div>
@@ -587,15 +595,15 @@
           <!-- Botones Acción Menú 2 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <button type="button" onclick="selectWeekendMenu('Menú 2 — Bondiola Braseada ($14.000)', 14000)"
-              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+              class="w-full min-h-[46px] py-3 px-4 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
               Reservar en Formulario
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </button>
             <a href="https://wa.me/5493880000000?text=Hola%20Foodai!%20Quiero%20reservar%20el%20Men%C3%BA%202%20del%20fin%20de%20semana%20(Bondiola%20Braseada%20-%20%2414.000)."
               target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+              class="w-full min-h-[46px] py-3 px-4 text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
               Consultar por WhatsApp
             </a>
           </div>
@@ -604,33 +612,33 @@
       </div>
 
       <!-- Nota de Envío / Retiro / Combo -->
-      <div class="mt-8 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-start gap-3">
+      <div class="mt-6 sm:mt-8 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
           </div>
-          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed break-words">
             <strong class="text-white">Envío, retiro y combo:</strong> Los precios publicados no incluyen envío. Podés coordinar <strong class="text-brand-lime">retiro sin cargo</strong> o <strong class="text-brand-emerald">envío a domicilio en San Salvador de Jujuy</strong> (costo informado según barrio al confirmar). También podés combinar Menú 1 + Menú 2 en tu promo Combo Sábado + Domingo.
           </p>
         </div>
         <button type="button" onclick="selectWeekendMenu('Combo Sábado + Domingo (Menú 1 + Menú 2)', 24500)"
-          class="shrink-0 px-5 py-2.5 text-xs font-semibold text-brand-lime bg-brand-lime/10 border border-brand-lime/30 hover:bg-brand-lime hover:text-zinc-950 rounded-xl transition-all duration-300">
+          class="w-full md:w-auto min-h-[44px] shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold text-brand-lime bg-brand-lime/10 border border-brand-lime/30 hover:bg-brand-lime hover:text-zinc-950 rounded-xl transition-all duration-300">
           Pedir Combo Finde
         </button>
       </div>
     </section>
 
     <!-- Red de Vendedores Independientes Section (Captación Comercial) -->
-    <section id="vendedores" class="py-24 border-t border-zinc-900">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="vendedores" class="py-16 sm:py-20 md:py-24 border-t border-zinc-900">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
         <!-- Columna Izquierda: Propuesta y Modalidad -->
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 space-y-6 min-w-0">
           <div class="space-y-3">
             <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Sumate a Vender · Jujuy</h2>
-            <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading leading-tight">
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-heading leading-tight">
               Red de Vendedores Independientes
             </p>
             <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
@@ -639,9 +647,9 @@
           </div>
 
           <!-- Bloque Modalidad Clara y Accesible -->
-          <div class="bg-zinc-900/50 border border-brand-emerald/30 rounded-2xl p-5 space-y-3">
+          <div class="bg-zinc-900/50 border border-brand-emerald/30 rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center gap-2 text-brand-emerald text-xs font-bold uppercase tracking-wider">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
               </svg>
               Actividad Independiente y Flexible
@@ -672,9 +680,9 @@
 
           <div class="pt-2">
             <button type="button" onclick="selectInterest('vendedor_independiente', true)"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
+              class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
               Postularme como vendedor independiente
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </button>
@@ -682,82 +690,82 @@
         </div>
 
         <!-- Columna Derecha: Tabla / Bloques de Comisiones Escalonadas -->
-        <div class="lg:col-span-7">
-          <div class="bg-zinc-900/35 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/70 pb-5">
-              <div>
+        <div class="lg:col-span-7 min-w-0">
+          <div class="bg-zinc-900/35 border border-zinc-800/80 rounded-3xl p-5 sm:p-8 backdrop-blur-md space-y-5 sm:space-y-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/70 pb-4 sm:pb-5">
+              <div class="min-w-0">
                 <h3 class="text-lg sm:text-xl font-bold text-white font-heading">Comisiones Escalonadas por Volumen</h3>
                 <p class="text-xs text-zinc-400 mt-1">A mayor volumen semanal de ventas confirmadas, mayor porcentaje de comisión.</p>
               </div>
-              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-brand-lime/10 border border-brand-lime/25 text-[10px] font-mono font-bold text-brand-lime uppercase tracking-wider">
+              <span class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-brand-lime/10 border border-brand-lime/25 text-[10px] font-mono font-bold text-brand-lime uppercase tracking-wider">
                 Escala por Volumen
               </span>
             </div>
 
             <!-- Bloques de 4 Niveles (sincronizados con la calculadora) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
 
               <!-- Nivel 1 -->
-              <div id="tier-card-1" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+              <div id="tier-card-1" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-300 min-w-0">
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-mono font-bold text-zinc-400">NIVEL 1</span>
                     <span class="px-2 py-0.5 text-[10px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-full">1–19 menús/sem</span>
                   </div>
                   <h4 class="text-base font-bold text-white font-heading">Inicial</h4>
-                  <p class="text-xs text-zinc-400">Ideal para arrancar entre contactos, oficina y vecinos.</p>
+                  <p class="text-xs text-zinc-400 leading-relaxed">Ideal para arrancar entre contactos, oficina y vecinos.</p>
                 </div>
                 <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
                   <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
-                  <span class="text-2xl font-extrabold text-white font-mono">12%</span>
+                  <span class="text-2xl font-extrabold text-white font-mono tabular-nums">12%</span>
                 </div>
               </div>
 
               <!-- Nivel 2 -->
-              <div id="tier-card-2" class="bg-zinc-950/75 border border-brand-emerald/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+              <div id="tier-card-2" class="bg-zinc-950/75 border border-brand-emerald/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-300 min-w-0">
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-mono font-bold text-brand-emerald">NIVEL 2</span>
                     <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald rounded-full">20–49 menús/sem</span>
                   </div>
                   <h4 class="text-base font-bold text-white font-heading">Activo</h4>
-                  <p class="text-xs text-zinc-400">Mejor margen con cartera recurrente cada fin de semana.</p>
+                  <p class="text-xs text-zinc-400 leading-relaxed">Mejor margen con cartera recurrente cada fin de semana.</p>
                 </div>
                 <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
                   <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
-                  <span class="text-2xl font-extrabold text-brand-emerald font-mono">16%</span>
+                  <span class="text-2xl font-extrabold text-brand-emerald font-mono tabular-nums">16%</span>
                 </div>
               </div>
 
               <!-- Nivel 3 -->
-              <div id="tier-card-3" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+              <div id="tier-card-3" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-300 min-w-0">
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-mono font-bold text-brand-lime">NIVEL 3</span>
                     <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/10 border border-brand-lime/25 text-brand-lime rounded-full">50–99 menús/sem</span>
                   </div>
                   <h4 class="text-base font-bold text-white font-heading">Destacado</h4>
-                  <p class="text-xs text-zinc-400">Alto volumen de preventa en oficinas, grupos y barrios.</p>
+                  <p class="text-xs text-zinc-400 leading-relaxed">Alto volumen de preventa en oficinas, grupos y barrios.</p>
                 </div>
                 <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
                   <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
-                  <span class="text-2xl font-extrabold text-brand-lime font-mono">20%</span>
+                  <span class="text-2xl font-extrabold text-brand-lime font-mono tabular-nums">20%</span>
                 </div>
               </div>
 
               <!-- Nivel 4 -->
-              <div id="tier-card-4" class="bg-gradient-to-br from-brand-emerald/10 via-zinc-950/85 to-brand-lime/10 border border-brand-lime/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+              <div id="tier-card-4" class="bg-gradient-to-br from-brand-emerald/10 via-zinc-950/85 to-brand-lime/10 border border-brand-lime/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-300 min-w-0">
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-mono font-bold text-brand-lime">NIVEL 4</span>
                     <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/15 border border-brand-lime/30 text-brand-lime rounded-full">100+ menús/sem</span>
                   </div>
                   <h4 class="text-base font-bold text-white font-heading">Referente + Equipo</h4>
-                  <p class="text-xs text-zinc-300">Tope individual + proyección para <strong class="text-white">armar tu propio equipo de ventas</strong>.</p>
+                  <p class="text-xs text-zinc-300 leading-relaxed">Tope individual + proyección para <strong class="text-white">armar tu propio equipo de ventas</strong>.</p>
                 </div>
                 <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
                   <span class="text-[11px] text-zinc-400 font-mono">Comisión estimada</span>
-                  <span class="text-2xl font-extrabold text-brand-lime font-mono">24%</span>
+                  <span class="text-2xl font-extrabold text-brand-lime font-mono tabular-nums">24%</span>
                 </div>
               </div>
 
@@ -773,20 +781,20 @@
 
       <!-- Calculadora Interactiva de Ganancias para Vendedores -->
       <div id="calculadora-vendedores"
-        class="mt-12 bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl relative overflow-hidden">
+        class="mt-10 sm:mt-12 bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-5 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl relative overflow-hidden">
         <div
           class="absolute -top-24 -right-24 w-64 h-64 bg-brand-lime/10 blur-3xl rounded-full pointer-events-none -z-10">
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
 
           <!-- Controles de Entrada -->
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-emerald/10 border border-brand-emerald/25 rounded-full text-[11px] font-mono font-bold text-brand-emerald uppercase tracking-wider">
                 Calculadora de Ganancias
               </div>
-              <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-heading leading-snug">
                 Simulá tus ingresos semanales y mensuales
               </h3>
               <p class="text-sm text-zinc-400 leading-relaxed">
@@ -795,79 +803,83 @@
             </div>
 
             <!-- Control Slider + Input Numérico -->
-            <div class="bg-zinc-950/80 border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="bg-zinc-950/80 border border-zinc-800 rounded-2xl p-4 sm:p-6 space-y-5">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <label for="calc-menus-input" class="text-sm font-semibold text-zinc-200">
                   Menús vendidos por semana
                 </label>
                 <div class="flex items-center gap-2">
-                  <input type="number" id="calc-menus-input" min="1" max="150" value="25" aria-label="Cantidad de menús vendidos por semana"
-                    class="w-24 bg-zinc-900 border border-brand-emerald/50 rounded-xl px-3 py-2 text-center text-lg font-extrabold text-brand-lime font-mono focus:outline-none focus:border-brand-lime focus:ring-1 focus:ring-brand-lime">
+                  <input type="number" inputmode="numeric" id="calc-menus-input" min="1" max="150" value="25" aria-label="Cantidad de menús vendidos por semana"
+                    class="w-24 min-h-[44px] bg-zinc-900 border border-brand-emerald/50 rounded-xl px-3 py-2 text-center text-base sm:text-lg font-extrabold text-brand-lime font-mono tabular-nums focus:outline-none focus:border-brand-lime focus:ring-1 focus:ring-brand-lime">
                   <span class="text-xs font-mono text-zinc-400">menús/sem</span>
                 </div>
               </div>
 
               <div class="space-y-2">
-                <input type="range" id="calc-menus-slider" min="1" max="150" value="25" aria-label="Deslizador de menús vendidos por semana"
-                  class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-lime">
-                <div class="flex justify-between text-[10px] text-zinc-500 font-mono">
+                <div class="py-2">
+                  <input type="range" id="calc-menus-slider" min="1" max="150" value="25" aria-label="Deslizador de menús vendidos por semana"
+                    class="w-full h-2.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-lime">
+                </div>
+                <div class="flex justify-between text-[10px] sm:text-[11px] text-zinc-500 font-mono">
                   <span>1</span>
-                  <span>20 (16%)</span>
-                  <span>50 (20%)</span>
-                  <span>100 (24%)</span>
+                  <span>20<span class="hidden sm:inline"> (16%)</span></span>
+                  <span>50<span class="hidden sm:inline"> (20%)</span></span>
+                  <span>100<span class="hidden sm:inline"> (24%)</span></span>
                   <span>150</span>
                 </div>
               </div>
 
-              <!-- Atajos rápidos -->
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <span class="text-[11px] text-zinc-500 mr-1">Ejemplos:</span>
-                <button type="button" onclick="setCalculatorMenus(10)"
-                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">10</button>
-                <button type="button" onclick="setCalculatorMenus(25)"
-                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">25</button>
-                <button type="button" onclick="setCalculatorMenus(60)"
-                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">60</button>
-                <button type="button" onclick="setCalculatorMenus(110)"
-                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">110</button>
+              <!-- Atajos rápidos táctiles -->
+              <div class="space-y-2 pt-1">
+                <span class="block text-[11px] text-zinc-500">Ejemplos rápidos (menús/sem):</span>
+                <div class="grid grid-cols-4 sm:flex sm:flex-wrap gap-2">
+                  <button type="button" onclick="setCalculatorMenus(10)"
+                    class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs sm:text-sm font-mono font-semibold text-zinc-200 hover:text-white transition-colors">10</button>
+                  <button type="button" onclick="setCalculatorMenus(25)"
+                    class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs sm:text-sm font-mono font-semibold text-zinc-200 hover:text-white transition-colors">25</button>
+                  <button type="button" onclick="setCalculatorMenus(60)"
+                    class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs sm:text-sm font-mono font-semibold text-zinc-200 hover:text-white transition-colors">60</button>
+                  <button type="button" onclick="setCalculatorMenus(110)"
+                    class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs sm:text-sm font-mono font-semibold text-zinc-200 hover:text-white transition-colors">110</button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Panel de Resultados en Tiempo Real -->
-          <div class="lg:col-span-6 space-y-5">
-            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-6 space-y-5 shadow-inner">
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5 min-w-0">
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 sm:p-6 space-y-5 shadow-inner">
               <!-- Nivel y % de Comisión Aplicable -->
               <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
-                <div>
+                <div class="min-w-0">
                   <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Escalón aplicable</p>
-                  <p id="calc-nivel-nombre" class="text-lg font-bold text-white font-heading mt-0.5">Nivel 2 · Activo</p>
+                  <p id="calc-nivel-nombre" class="text-base sm:text-lg font-bold text-white font-heading mt-0.5 break-words">Nivel 2 · Activo</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                   <span id="calc-comision-pct"
-                    class="px-3.5 py-1.5 rounded-xl bg-brand-lime/15 border border-brand-lime/35 text-lg font-extrabold font-mono text-brand-lime">16%</span>
+                    class="px-3.5 py-1.5 rounded-xl bg-brand-lime/15 border border-brand-lime/35 text-lg font-extrabold font-mono tabular-nums text-brand-lime">16%</span>
                 </div>
               </div>
 
               <!-- Ganancia Semanal y Mensual -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-1 min-w-0">
                   <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Ganancia semanal estimada</p>
-                  <p id="calc-ganancia-semanal" class="text-2xl sm:text-3xl font-extrabold text-white font-mono">$50.000</p>
+                  <p id="calc-ganancia-semanal" class="text-2xl sm:text-3xl font-extrabold text-white font-mono tabular-nums break-words">$50.000</p>
                   <p class="text-[11px] text-brand-emerald font-mono"><span id="calc-por-menu">$2.000</span> est. por menú</p>
                 </div>
 
-                <div class="bg-gradient-to-br from-brand-emerald/15 to-brand-lime/10 border border-brand-emerald/35 rounded-2xl p-4 space-y-1">
+                <div class="bg-gradient-to-br from-brand-emerald/15 to-brand-lime/10 border border-brand-emerald/35 rounded-2xl p-4 space-y-1 min-w-0">
                   <p class="text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">Proyección mensual (4 sem.)</p>
-                  <p id="calc-ganancia-mensual" class="text-2xl sm:text-3xl font-extrabold text-brand-lime font-mono">$200.000</p>
+                  <p id="calc-ganancia-mensual" class="text-2xl sm:text-3xl font-extrabold text-brand-lime font-mono tabular-nums break-words">$200.000</p>
                   <p class="text-[11px] text-zinc-300 font-mono">Base cálculo: <span id="calc-precio-base">$12.500</span>/menú</p>
                 </div>
               </div>
 
               <button type="button" id="btn-postular-calc" onclick="applySellerCalculation()"
-                class="w-full py-3.5 px-5 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+                class="w-full min-h-[48px] py-3.5 px-5 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15 text-center">
                 Quiero postularme con este objetivo
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                 </svg>
               </button>
@@ -876,7 +888,7 @@
             <!-- Aviso Obligatorio Ilustrativo -->
             <div class="bg-zinc-950/70 border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
               <span class="text-amber-400 text-sm shrink-0 mt-0.5" aria-hidden="true">ℹ️</span>
-              <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
+              <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed break-words">
                 <strong class="text-zinc-200">Valores estimados:</strong> Todos los montos, porcentajes y proyecciones mostrados son <strong class="text-zinc-200">valores estimados a modo ilustrativo</strong> y dependen del volumen efectivo de ventas confirmadas y las condiciones vigentes al sumarte.
               </p>
             </div>
@@ -887,22 +899,22 @@
     </section>
 
     <!-- Contact Form Section (Formulario Segmentado Netlify) -->
-    <section id="contacto" class="py-24 border-t border-zinc-900">
-      <div class="max-w-3xl mx-auto space-y-12">
+    <section id="contacto" class="py-16 sm:py-20 md:py-24 border-t border-zinc-900">
+      <div class="max-w-3xl mx-auto space-y-8 sm:space-y-12">
 
-        <div class="text-center space-y-4">
+        <div class="text-center space-y-3 sm:space-y-4">
           <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Pedidos y Consultas · Jujuy</h2>
-          <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">Elegí cómo querés sumarte</p>
-          <p class="text-zinc-400 text-sm max-w-xl mx-auto">
+          <p class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-heading">Elegí cómo querés sumarte</p>
+          <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
             Reservá tus menús ejecutivos del fin de semana o postulate como vendedor independiente. Respondemos directamente por WhatsApp en San Salvador de Jujuy.
           </p>
         </div>
 
         <!-- Form Card Container -->
         <div id="form-container"
-          class="bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-md shadow-2xl relative">
+          class="bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-5 sm:p-8 md:p-10 backdrop-blur-md shadow-2xl relative">
 
-          <form name="cotizacion-foodai" method="POST" data-netlify="true" class="space-y-6">
+          <form name="cotizacion-foodai" method="POST" data-netlify="true" class="space-y-5 sm:space-y-6">
             <!-- Hidden Netlify Form Input (Crucial for AJAX submission) -->
             <input type="hidden" name="form-name" value="cotizacion-foodai" />
 
@@ -913,22 +925,22 @@
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" id="interest-menu-btn" onclick="selectInterest('menu_finde', false)"
-                  class="text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3">
+                  class="w-full min-h-[56px] text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3">
                   <span class="w-9 h-9 rounded-xl bg-brand-emerald/20 text-brand-lime flex items-center justify-center shrink-0 text-lg">
                     🍽️
                   </span>
-                  <div>
+                  <div class="min-w-0">
                     <p class="text-sm font-bold text-white font-heading">Quiero pedir menús para el finde</p>
                     <p class="text-xs text-zinc-400 mt-0.5">Preventa Lun a Vie · Entrega Sáb y Dom</p>
                   </div>
                 </button>
 
                 <button type="button" id="interest-vendedor-btn" onclick="selectInterest('vendedor_independiente', false)"
-                  class="text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3">
+                  class="w-full min-h-[56px] text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3">
                   <span class="w-9 h-9 rounded-xl bg-zinc-900 text-brand-emerald flex items-center justify-center shrink-0 text-lg">
                     🚀
                   </span>
-                  <div>
+                  <div class="min-w-0">
                     <p class="text-sm font-bold text-white font-heading">Quiero ser vendedor independiente</p>
                     <p class="text-xs text-zinc-400 mt-0.5">Comisiones escalonadas sin cocinar</p>
                   </div>
@@ -936,54 +948,54 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 
               <!-- Campo: Nombre -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Nombre
                   Completo</label>
                 <input type="text" id="nombre" name="nombre" placeholder="Ej: María González" required
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                  class="w-full min-w-0 min-h-[46px] bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
               <!-- Campo: WhatsApp / Teléfono -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">WhatsApp / Teléfono</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 388 412-3456" required
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                <input type="tel" inputmode="tel" id="telefono" name="telefono" placeholder="Ej: 388 412-3456" required
+                  class="w-full min-w-0 min-h-[46px] bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 font-mono placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
               <!-- Campo: Zona / Barrio (Jujuy) -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="zona" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Zona / Barrio (San Salvador de Jujuy)</label>
                 <input type="text" id="zona" name="zona" placeholder="Ej: Centro, Los Perales, Cuyaya, Alto Comedero..." required
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                  class="w-full min-w-0 min-h-[46px] bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
               <!-- Campo: Interés Principal (sincronizado con selector segmentado) -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="servicio"
                   class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Interés Principal</label>
                 <select id="servicio" name="servicio" required
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                  class="w-full min-w-0 min-h-[46px] bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
                   <option value="menu_finde" selected>Quiero pedir menús para el finde</option>
                   <option value="vendedor_independiente">Quiero ser vendedor independiente</option>
                 </select>
               </div>
 
               <!-- Campo: Cantidad (Menús / Objetivo semanal) -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="comensales" id="label-comensales"
                   class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Cantidad de Menús / Porciones (Opcional)</label>
-                <input type="number" id="comensales" name="comensales" min="1" max="500" value="2"
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                <input type="number" inputmode="numeric" id="comensales" name="comensales" min="1" max="500" value="2"
+                  class="w-full min-w-0 min-h-[46px] bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
               <!-- Campo: Fecha / Fin de Semana -->
-              <div class="space-y-2">
+              <div class="space-y-2 min-w-0">
                 <label for="fecha" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Fecha / Fin de Semana (Opcional)</label>
                 <input type="date" id="fecha" name="fecha"
-                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+                  class="w-full min-w-0 max-w-full min-h-[46px] appearance-none bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
             </div>
@@ -994,19 +1006,19 @@
                 class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Comentarios, Menú Elegido o Experiencia (Opcional)</label>
               <textarea id="mensaje" name="mensaje" rows="4"
                 placeholder="Ej: Quiero reservar 2 Menú 1 para el sábado (o combo sáb + dom), prefiero retiro sin cargo o envío a domicilio..."
-                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300 resize-none"></textarea>
+                class="w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300 resize-none"></textarea>
             </div>
 
             <!-- Consentimiento -->
-            <div class="flex items-start gap-2.5 pt-2">
+            <div class="flex items-start gap-3 pt-1">
               <input type="checkbox" id="consent" required
-                class="mt-0.5 w-4 h-4 bg-zinc-950 border-zinc-700 rounded text-brand-emerald focus:ring-0 focus:ring-offset-0">
-              <label for="consent" class="text-xs text-zinc-400">Acepto que Foodai me contacte por WhatsApp o teléfono para coordinar mi pedido o consulta.</label>
+                class="mt-0.5 w-5 h-5 shrink-0 bg-zinc-950 border-zinc-700 rounded text-brand-emerald focus:ring-0 focus:ring-offset-0 cursor-pointer">
+              <label for="consent" class="text-xs sm:text-sm text-zinc-400 leading-relaxed cursor-pointer">Acepto que Foodai me contacte por WhatsApp o teléfono para coordinar mi pedido o consulta.</label>
             </div>
 
             <!-- Submit Button -->
             <button type="submit" id="btn-submit"
-              class="w-full py-4 text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-emerald/10 mt-4 flex items-center justify-center">
+              class="w-full min-h-[50px] py-3.5 sm:py-4 text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-emerald/10 mt-2 flex items-center justify-center">
               Enviar Solicitud
             </button>
 
@@ -1018,8 +1030,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-900 bg-zinc-950/80 py-16 mt-16 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+  <footer class="border-t border-zinc-900 bg-zinc-950/80 py-12 pb-20 sm:py-16 mt-12 sm:mt-16 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12">
       <!-- Col 1: Brand -->
       <div class="space-y-4 col-span-1 md:col-span-2">
         <div class="flex items-center gap-3">
@@ -1030,21 +1042,21 @@
           Propuesta gastronómica local en San Salvador de Jujuy, respaldada por nuestra organización cooperativa de cocina y producción. Almuerzos de fin de semana bajo pedido y red de vendedores independientes.
         </p>
         <!-- Redes Sociales -->
-        <div class="flex items-center gap-4 pt-2">
+        <div class="flex items-center gap-3 pt-2">
           <!-- Instagram -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="Instagram">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="Instagram">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
             </svg>
           </a>
           <!-- Facebook -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="Facebook">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="Facebook">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
             </svg>
           </a>
           <!-- LinkedIn -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="LinkedIn">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-brand-lime hover:border-brand-lime/30 transition-all duration-300" aria-label="LinkedIn">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/>
             </svg>
@@ -1053,30 +1065,30 @@
       </div>
 
       <!-- Col 2: Enlaces -->
-      <div class="space-y-4">
+      <div class="space-y-3 sm:space-y-4">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Navegación</h4>
-        <ul class="space-y-2 text-sm text-zinc-500">
-          <li><a href="#como-funciona" class="hover:text-white transition-colors">Cómo Funciona</a></li>
-          <li><a href="#menus-finde" class="hover:text-white transition-colors">Menús del Fin de Semana</a></li>
-          <li><a href="#vendedores" class="hover:text-white transition-colors">Red de Vendedores</a></li>
-          <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+        <ul class="space-y-1 text-sm text-zinc-500">
+          <li><a href="#como-funciona" class="inline-flex items-center min-h-[40px] hover:text-white transition-colors">Cómo Funciona</a></li>
+          <li><a href="#menus-finde" class="inline-flex items-center min-h-[40px] hover:text-white transition-colors">Menús del Fin de Semana</a></li>
+          <li><a href="#vendedores" class="inline-flex items-center min-h-[40px] hover:text-white transition-colors">Red de Vendedores</a></li>
+          <li><a href="#contacto" class="inline-flex items-center min-h-[40px] hover:text-white transition-colors">Contacto</a></li>
         </ul>
       </div>
 
       <!-- Col 3: Ubicación y Contacto -->
-      <div class="space-y-4">
+      <div class="space-y-3 sm:space-y-4 min-w-0">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Contacto y Oficina</h4>
         <div class="space-y-3 text-sm text-zinc-500">
           <p class="flex items-center gap-2 text-zinc-300">
-            <svg class="w-4 h-4 text-brand-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-brand-lime shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
             San Salvador de Jujuy, Argentina
           </p>
-          <a href="mailto:foodai.ltda@gmail.com" class="flex items-center gap-2 text-zinc-300 hover:text-brand-lime transition-all duration-300">
-            <svg class="w-4 h-4 text-brand-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <a href="mailto:foodai.ltda@gmail.com" class="inline-flex items-center min-h-[40px] gap-2 text-zinc-300 hover:text-brand-lime transition-all duration-300 break-all sm:break-normal">
+            <svg class="w-4 h-4 text-brand-lime shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
             foodai.ltda@gmail.com
@@ -1089,7 +1101,7 @@
 
     <!-- Bottom Line -->
     <div
-      class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+      class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 sm:mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-xs text-zinc-500 text-center md:text-left">
       <p>&copy; 2026 FOODAI · Cocina Cooperativa. Todos los derechos reservados.</p>
       <p class="flex items-center gap-1.5">
         Producción bajo pedido
@@ -1133,8 +1145,8 @@
       const textMensaje = document.getElementById('mensaje');
       const labelComensales = document.getElementById('label-comensales');
 
-      const activeClasses = 'text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3';
-      const inactiveClasses = 'text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3';
+      const activeClasses = 'w-full min-h-[56px] text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3';
+      const inactiveClasses = 'w-full min-h-[56px] text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3';
 
       if (btnMenu && btnVend) {
         btnMenu.className = value === 'menu_finde' ? activeClasses : inactiveClasses;
@@ -1341,7 +1353,7 @@
             </div>
 
             <!-- Terminal log feedback style -->
-            <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-5 max-w-md mx-auto text-left space-y-1 font-mono text-[11px] text-zinc-500 shadow-inner">
+            <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-4 sm:p-5 max-w-md mx-auto text-left space-y-1 font-mono text-[11px] text-zinc-500 shadow-inner overflow-x-auto break-words">
               <p class="text-brand-lime">&gt; connection_established: ok</p>
               <p>&gt; nombre: ${escapeHtml(formData.get('nombre'))}</p>
               <p>&gt; whatsapp: ${escapeHtml(formData.get('telefono'))}</p>
@@ -1367,12 +1379,12 @@
   <a href="https://wa.me/5493880000000?text=Hola%20Foodai!%20Quiero%20consultar%20por%20los%20men%C3%BAs%20del%20fin%20de%20semana%20o%20la%20red%20de%20vendedores%20independientes." 
      target="_blank" 
      rel="noopener noreferrer" 
-     class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 group"
+     class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 group"
      aria-label="Contactar por WhatsApp">
     <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
       <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.504-5.729-1.464L0 24zm6.59-4.846c1.6.95 3.197 1.451 4.782 1.452 5.518 0 10.006-4.486 10.01-10.002.002-2.673-1.04-5.184-2.937-7.082C16.533 1.631 14.022.585 11.35.585 5.836.585 1.349 5.073 1.345 10.59c-.001 1.705.447 3.37 1.298 4.848l-.997 3.637 3.73-.979zm11.387-5.464c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.178-.175.2-.35.225-.65.075-.3-.15-1.266-.467-2.41-1.485-.89-.793-1.49-1.773-1.665-2.073-.175-.3-.018-.462.13-.61.135-.133.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.675-1.625-.925-2.225-.244-.589-.491-.51-.675-.52-.174-.01-.374-.012-.574-.012s-.525.075-.8.375c-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.11 3.224 5.112 4.521.714.309 1.272.494 1.707.633.715.227 1.368.195 1.884.118.575-.085 1.78-.727 2.03-1.429.25-.7.25-1.3.175-1.429-.075-.125-.275-.2-.575-.35z"/>
     </svg>
-    <span class="absolute right-16 scale-0 group-hover:scale-100 transition-all duration-250 bg-zinc-900 border border-zinc-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100">
+    <span class="hidden sm:block absolute right-16 scale-0 group-hover:scale-100 transition-all duration-250 bg-zinc-900 border border-zinc-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100">
       Escríbenos por WhatsApp
     </span>
   </a>
