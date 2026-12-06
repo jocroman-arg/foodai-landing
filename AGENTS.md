@@ -21,8 +21,9 @@ Este archivo establece las reglas obligatorias para cualquier agente o colaborad
 - La landing debe mantenerse enfocada únicamente en el MVP actual:
   1. **Hero principal con doble propuesta:** preventa de lunes a viernes de 2 menús ejecutivos (producidos bajo pedido) y entrega sábados y domingos, con CTAs diferenciados para clientes y vendedores independientes.
   2. **Cómo Funciona el MVP (`#como-funciona`):** ciclo en 3 pasos (Preventa Lun–Vie, Producción a Medida, Entrega Sáb–Dom con claridad de envío/retiro y promo combo).
-  3. **2 Menús Ejecutivos del Fin de Semana (`#menus-finde`):** tarjetas modulares editables con precio sin envío, promo combo Sáb + Dom y botones de reserva (`selectWeekendMenu()` / WhatsApp).
-  4. **Red de Vendedores Independientes (`#vendedores`):** modalidad independiente (sin relación laboral ni sociedad), comisiones escalonadas por volumen editables y proyección de armar equipo de ventas.
+  3. **2 Menús Ejecutivos del Fin de Semana (`#menus-finde`):** tarjetas modulares editables con composición uniforme (**plato principal + pan + postre**, sin menciones a sopa/entrada ni textos internos de rangos referenciales), precio directo sin envío, promo combo Sáb + Dom y botones de reserva (`selectWeekendMenu()` / WhatsApp).
+  4. **Red de Vendedores Independientes (`#vendedores`):** modalidad independiente (sin relación laboral ni sociedad), comisiones escalonadas por volumen editables (4 niveles) y proyección de armar equipo de ventas.
+  5. **Calculadora Interactiva de Ganancias para Vendedores (`#calculadora-vendedores`):** simulador en JS vanilla controlado por `SELLER_CALC_CONFIG`, `updateSellerCalculator()`, `setCalculatorMenus()` y `applySellerCalculation()` (slider `#calc-menus-slider` e input `#calc-menus-input`), con aviso obligatorio de que los montos y proyecciones son estimados a modo ilustrativo.
 - **No reintroducir** secciones heredadas descartadas (como PedidosYa, packs de viandas/suscripciones o catering corporativo) salvo pedido explícito del usuario.
 
 ### Formulario segmentado (Netlify Forms)
@@ -71,5 +72,5 @@ Para mantener orden y calidad en cada intervención, el agente debe operar respe
 2. Antes de autorizar un merge a `main` (`foodai.coop.ar`), el agente debe verificar y reportar explícitamente los siguientes puntos:
    - **Integridad estructural:** Que no existan etiquetas HTML sin cerrar ni atributos `id` duplicados en `index.html`.
    - **Activos embebidos:** Que las imágenes y logotipos embebidos en **Base64** sigan intactos.
-   - **Integraciones y consola:** Que las interacciones del MVP (`selectWeekendMenu()`, `selectInterest()`, `syncInterestUI()`, menú móvil) y el formulario segmentado `cotizacion-foodai` (`data-netlify="true"`) sigan funcionando sin errores de consola.
+   - **Integraciones y consola:** Que las interacciones del MVP (`selectWeekendMenu()`, `selectInterest()`, `syncInterestUI()`, calculadora `#calculadora-vendedores` / `updateSellerCalculator()`, menú móvil) y el formulario segmentado `cotizacion-foodai` (`data-netlify="true"`) sigan funcionando sin errores de consola.
    - **Diseño responsivo y trazabilidad:** Que el diseño se vea correctamente en resolución móvil y escritorio, resumiendo exactamente qué líneas o bloques se modificaron.

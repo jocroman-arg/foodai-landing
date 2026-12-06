@@ -62,6 +62,35 @@
     .animate-pulse-glow {
       animation: pulse-glow 10s ease-in-out infinite;
     }
+
+    /* Estilo del deslizador de la calculadora de vendedores */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #a3e635;
+      cursor: pointer;
+      border: 2px solid #09090b;
+      box-shadow: 0 0 12px rgba(163, 230, 53, 0.55);
+      transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 16px rgba(163, 230, 53, 0.85);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #a3e635;
+      cursor: pointer;
+      border: 2px solid #09090b;
+      box-shadow: 0 0 12px rgba(163, 230, 53, 0.55);
+    }
   </style>
 </head>
 
@@ -158,7 +187,7 @@
 
         <p class="text-lg text-zinc-400 leading-relaxed max-w-2xl">
           Operamos por ciclos semanales: <strong class="text-zinc-200">preventa de lunes a viernes</strong> de
-          <strong class="text-zinc-200">2 menús ejecutivos completos</strong> (plato principal + pan + postre, con opción de entrada/sopa o combo), producidos a medida por la cooperativa y <strong class="text-zinc-200">entregados sábados y domingos</strong> en San Salvador de Jujuy.
+          <strong class="text-zinc-200">2 menús ejecutivos completos</strong> (plato principal + pan + postre), producidos a medida por la cooperativa y <strong class="text-zinc-200">entregados sábados y domingos</strong> en San Salvador de Jujuy.
         </p>
 
         <!-- Bullet List -->
@@ -383,7 +412,7 @@
           2 Menús Ejecutivos del Fin de Semana
         </p>
         <p class="text-zinc-400">
-          Cada menú incluye <strong class="text-zinc-200">plato principal + pan + postre</strong> (con evaluación de entrada/sopa opcional). Precios locales de referencia sin envío, editables cada semana.
+          Cada menú ejecutivo incluye <strong class="text-zinc-200">plato principal + pan + postre</strong>. Elegí tu preferido para sábado, domingo o combiná ambos en promo.
         </p>
       </div>
 
@@ -427,16 +456,12 @@
                 <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
                 <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Flan casero con dulce de leche o postre fresco del día.</p>
               </div>
-              <div class="flex items-start gap-3 pt-2 border-t border-zinc-800/70">
-                <span class="mt-1 w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-                <p class="text-xs text-zinc-400"><strong class="text-zinc-300">Opcional en evaluación:</strong> Adicional de entrada o sopa casera de estación.</p>
-              </div>
             </div>
 
             <!-- Precio y Promo Combo -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio de referencia (sin envío)</p>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio por almuerzo (sin envío)</p>
                 <div class="flex items-baseline gap-2 mt-1">
                   <span class="text-4xl font-extrabold text-white font-mono">$12.500</span>
                   <span class="text-xs text-zinc-400">/ almuerzo</span>
@@ -507,16 +532,12 @@
                 <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
                 <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Mousse de chocolate artesanal o ensalada de frutas frescas.</p>
               </div>
-              <div class="flex items-start gap-3 pt-2 border-t border-zinc-800/70">
-                <span class="mt-1 w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-                <p class="text-xs text-zinc-400"><strong class="text-zinc-300">Opcional en evaluación:</strong> Adicional de entrada o sopa casera de estación.</p>
-              </div>
             </div>
 
             <!-- Precio y Promo Combo -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio de referencia (sin envío)</p>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio por almuerzo (sin envío)</p>
                 <div class="flex items-baseline gap-2 mt-1">
                   <span class="text-4xl font-extrabold text-white font-mono">$14.000</span>
                   <span class="text-xs text-zinc-400">/ almuerzo</span>
@@ -548,7 +569,7 @@
 
       </div>
 
-      <!-- Nota Transparente de Envío / Retiro / Combo -->
+      <!-- Nota de Envío / Retiro / Combo -->
       <div class="mt-8 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
           <div class="w-9 h-9 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
@@ -557,7 +578,7 @@
             </svg>
           </div>
           <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            <strong class="text-white">Transparencia en precios y entregas:</strong> Valores referenciales en el rango local de $10.000 a $15.000 <strong class="text-white">sin envío</strong>. Podés coordinar <strong class="text-brand-lime">retiro sin cargo</strong> o <strong class="text-brand-emerald">envío a domicilio en San Salvador de Jujuy</strong> (costo informado según barrio al confirmar). También podés combinar Menú 1 + Menú 2 en tu promo Combo Sábado + Domingo.
+            <strong class="text-white">Envío, retiro y combo:</strong> Los precios publicados no incluyen envío. Podés coordinar <strong class="text-brand-lime">retiro sin cargo</strong> o <strong class="text-brand-emerald">envío a domicilio en San Salvador de Jujuy</strong> (costo informado según barrio al confirmar). También podés combinar Menú 1 + Menú 2 en tu promo Combo Sábado + Domingo.
           </p>
         </div>
         <button type="button" onclick="selectWeekendMenu('Combo Sábado + Domingo (Menú 1 + Menú 2)', 24500)"
@@ -632,72 +653,202 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/70 pb-5">
               <div>
                 <h3 class="text-lg sm:text-xl font-bold text-white font-heading">Comisiones Escalonadas por Volumen</h3>
-                <p class="text-xs text-zinc-400 mt-1">Escalones de ejemplo ajustables según campaña semanal del MVP.</p>
+                <p class="text-xs text-zinc-400 mt-1">A mayor volumen semanal de ventas confirmadas, mayor porcentaje de comisión.</p>
               </div>
               <span class="self-start sm:self-center px-3 py-1 rounded-full bg-brand-lime/10 border border-brand-lime/25 text-[10px] font-mono font-bold text-brand-lime uppercase tracking-wider">
                 Liquidación Semanal
               </span>
             </div>
 
-            <!-- Bloques / Tabla de Escalones -->
-            <div class="space-y-4">
+            <!-- Bloques de 4 Niveles (sincronizados con la calculadora) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-              <!-- Escalón 1 -->
-              <div class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-zinc-700 transition-colors">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-zinc-400">ESCALÓN 01</span>
-                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-full">1 a 15 menús / semana</span>
+              <!-- Nivel 1 -->
+              <div id="tier-card-1" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold text-zinc-400">NIVEL 1</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-full">1–19 menús/sem</span>
                   </div>
-                  <h4 class="text-base font-bold text-white font-heading">Vendedor Inicial</h4>
-                  <p class="text-xs text-zinc-400">Ideal para empezar ofreciendo entre contactos, familia, oficina o vecinos de tu barrio.</p>
+                  <h4 class="text-base font-bold text-white font-heading">Inicial</h4>
+                  <p class="text-xs text-zinc-400">Ideal para arrancar entre contactos, oficina y vecinos.</p>
                 </div>
-                <div class="sm:text-right shrink-0">
-                  <p class="text-3xl font-extrabold text-white font-mono">10%</p>
-                  <p class="text-[11px] text-zinc-500 font-mono">comisión ref.*</p>
+                <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
+                  <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
+                  <span class="text-2xl font-extrabold text-white font-mono">12%</span>
                 </div>
               </div>
 
-              <!-- Escalón 2 -->
-              <div class="bg-zinc-950/75 border border-brand-emerald/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-brand-emerald transition-colors">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-brand-emerald">ESCALÓN 02</span>
-                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald rounded-full">16 a 35 menús / semana</span>
+              <!-- Nivel 2 -->
+              <div id="tier-card-2" class="bg-zinc-950/75 border border-brand-emerald/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-emerald">NIVEL 2</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald rounded-full">20–49 menús/sem</span>
                   </div>
-                  <h4 class="text-base font-bold text-white font-heading">Vendedor Activo</h4>
-                  <p class="text-xs text-zinc-400">Mejor porcentaje al sostener preventa recurrente y clientes fieles cada fin de semana.</p>
+                  <h4 class="text-base font-bold text-white font-heading">Activo</h4>
+                  <p class="text-xs text-zinc-400">Mejor margen con cartera recurrente cada fin de semana.</p>
                 </div>
-                <div class="sm:text-right shrink-0">
-                  <p class="text-3xl font-extrabold text-brand-emerald font-mono">15%</p>
-                  <p class="text-[11px] text-zinc-500 font-mono">comisión ref.*</p>
+                <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
+                  <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
+                  <span class="text-2xl font-extrabold text-brand-emerald font-mono">16%</span>
                 </div>
               </div>
 
-              <!-- Escalón 3 -->
-              <div class="bg-gradient-to-r from-brand-emerald/10 via-zinc-950/80 to-brand-lime/10 border border-brand-lime/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-brand-lime transition-colors">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-brand-lime">ESCALÓN 03</span>
-                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/15 border border-brand-lime/30 text-brand-lime rounded-full">+36 menús / semana</span>
+              <!-- Nivel 3 -->
+              <div id="tier-card-3" class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-lime">NIVEL 3</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/10 border border-brand-lime/25 text-brand-lime rounded-full">50–99 menús/sem</span>
                   </div>
-                  <h4 class="text-base font-bold text-white font-heading">Referente Comercial + Proyección de Equipo</h4>
-                  <p class="text-xs text-zinc-300">Máximo escalón de comisión individual y habilitación proyectada para <strong class="text-white">armar y desarrollar tu propio equipo de ventas</strong>.</p>
+                  <h4 class="text-base font-bold text-white font-heading">Destacado</h4>
+                  <p class="text-xs text-zinc-400">Alto volumen de preventa en oficinas, grupos y barrios.</p>
                 </div>
-                <div class="sm:text-right shrink-0">
-                  <p class="text-3xl font-extrabold text-brand-lime font-mono">20%</p>
-                  <p class="text-[11px] text-zinc-400 font-mono">comisión ref.*</p>
+                <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
+                  <span class="text-[11px] text-zinc-500 font-mono">Comisión estimada</span>
+                  <span class="text-2xl font-extrabold text-brand-lime font-mono">20%</span>
+                </div>
+              </div>
+
+              <!-- Nivel 4 -->
+              <div id="tier-card-4" class="bg-gradient-to-br from-brand-emerald/10 via-zinc-950/85 to-brand-lime/10 border border-brand-lime/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition-all duration-300">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-lime">NIVEL 4</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/15 border border-brand-lime/30 text-brand-lime rounded-full">100+ menús/sem</span>
+                  </div>
+                  <h4 class="text-base font-bold text-white font-heading">Referente + Equipo</h4>
+                  <p class="text-xs text-zinc-300">Tope individual + proyección para <strong class="text-white">armar tu propio equipo de ventas</strong>.</p>
+                </div>
+                <div class="flex items-baseline justify-between pt-2 border-t border-zinc-800/60">
+                  <span class="text-[11px] text-zinc-400 font-mono">Comisión estimada</span>
+                  <span class="text-2xl font-extrabold text-brand-lime font-mono">24%</span>
                 </div>
               </div>
 
             </div>
 
             <p class="text-[11px] text-zinc-500 leading-relaxed pt-2 border-t border-zinc-800/70">
-              * Escalones y porcentajes orientativos editables para el lanzamiento del MVP. La cooperativa factura/liquida las comisiones en función de los pedidos efectivamente confirmados y entregados. Sin vínculo laboral ni condición societaria.
+              * Escalones ilustrativos sujetos a las condiciones vigentes de cada campaña. La cooperativa factura/liquida comisiones únicamente sobre pedidos confirmados y cobrados. Sin vínculo laboral ni condición societaria.
             </p>
           </div>
         </div>
 
+      </div>
+
+      <!-- Calculadora Interactiva de Ganancias para Vendedores -->
+      <div id="calculadora-vendedores"
+        class="mt-12 bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl relative overflow-hidden">
+        <div
+          class="absolute -top-24 -right-24 w-64 h-64 bg-brand-lime/10 blur-3xl rounded-full pointer-events-none -z-10">
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Controles de Entrada -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-emerald/10 border border-brand-emerald/25 rounded-full text-[11px] font-mono font-bold text-brand-emerald uppercase tracking-wider">
+                Calculadora de Ganancias
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading">
+                Simulá tus ingresos semanales y mensuales
+              </h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Deslizá la barra o escribí cuántos menús estimás vender por semana para ver tu nivel de comisión y proyección de ingresos.
+              </p>
+            </div>
+
+            <!-- Control Slider + Input Numérico -->
+            <div class="bg-zinc-950/80 border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label for="calc-menus-input" class="text-sm font-semibold text-zinc-200">
+                  Menús vendidos por semana
+                </label>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="calc-menus-input" min="1" max="150" value="25" aria-label="Cantidad de menús vendidos por semana"
+                    class="w-24 bg-zinc-900 border border-brand-emerald/50 rounded-xl px-3 py-2 text-center text-lg font-extrabold text-brand-lime font-mono focus:outline-none focus:border-brand-lime focus:ring-1 focus:ring-brand-lime">
+                  <span class="text-xs font-mono text-zinc-400">menús/sem</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <input type="range" id="calc-menus-slider" min="1" max="150" value="25" aria-label="Deslizador de menús vendidos por semana"
+                  class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-lime">
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono">
+                  <span>1</span>
+                  <span>20 (16%)</span>
+                  <span>50 (20%)</span>
+                  <span>100 (24%)</span>
+                  <span>150</span>
+                </div>
+              </div>
+
+              <!-- Atajos rápidos -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-[11px] text-zinc-500 mr-1">Ejemplos:</span>
+                <button type="button" onclick="setCalculatorMenus(10)"
+                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">10</button>
+                <button type="button" onclick="setCalculatorMenus(25)"
+                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">25</button>
+                <button type="button" onclick="setCalculatorMenus(60)"
+                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">60</button>
+                <button type="button" onclick="setCalculatorMenus(110)"
+                  class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-emerald text-xs font-mono text-zinc-300 hover:text-white transition-colors">110</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel de Resultados en Tiempo Real -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-6 space-y-5 shadow-inner">
+              <!-- Nivel y % de Comisión Aplicable -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Escalón aplicable</p>
+                  <p id="calc-nivel-nombre" class="text-lg font-bold text-white font-heading mt-0.5">Nivel 2 · Activo</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="calc-comision-pct"
+                    class="px-3.5 py-1.5 rounded-xl bg-brand-lime/15 border border-brand-lime/35 text-lg font-extrabold font-mono text-brand-lime">16%</span>
+                </div>
+              </div>
+
+              <!-- Ganancia Semanal y Mensual -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-1">
+                  <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Ganancia semanal estimada</p>
+                  <p id="calc-ganancia-semanal" class="text-2xl sm:text-3xl font-extrabold text-white font-mono">$50.000</p>
+                  <p class="text-[11px] text-brand-emerald font-mono"><span id="calc-por-menu">$2.000</span> est. por menú</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-brand-emerald/15 to-brand-lime/10 border border-brand-emerald/35 rounded-2xl p-4 space-y-1">
+                  <p class="text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">Proyección mensual (4 sem.)</p>
+                  <p id="calc-ganancia-mensual" class="text-2xl sm:text-3xl font-extrabold text-brand-lime font-mono">$200.000</p>
+                  <p class="text-[11px] text-zinc-300 font-mono">Base cálculo: <span id="calc-precio-base">$12.500</span>/menú</p>
+                </div>
+              </div>
+
+              <button type="button" id="btn-postular-calc" onclick="applySellerCalculation()"
+                class="w-full py-3.5 px-5 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+                Quiero postularme con este objetivo
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Aviso Obligatorio Ilustrativo -->
+            <div class="bg-zinc-950/70 border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
+              <span class="text-amber-400 text-sm shrink-0 mt-0.5" aria-hidden="true">ℹ️</span>
+              <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
+                <strong class="text-zinc-200">Aviso ilustrativo:</strong> Todos los montos, porcentajes y proyecciones mostrados son <strong class="text-zinc-200">valores estimados a modo ilustrativo</strong> y no constituyen garantía de ingresos. La liquidación real depende del volumen efectivo de ventas cobradas, entregas concretadas y las condiciones vigentes de la cooperativa.
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -988,10 +1139,111 @@
         syncInterestUI('menu_finde');
       }
       if (textMensaje) {
-        textMensaje.value = `¡Hola! Quiero reservar para el fin de semana: ${menuName} (precio ref. sin envío: $${refPrice.toLocaleString('es-AR')}).\nDía de entrega (Sáb / Dom / Combo) y modalidad (retiro o envío): `;
+        textMensaje.value = `¡Hola! Quiero reservar para el fin de semana: ${menuName} (precio sin envío: $${refPrice.toLocaleString('es-AR')}).\nDía de entrega (Sáb / Dom / Combo) y modalidad (retiro o envío): `;
       }
       scrollToContact();
     }
+
+    // --- Calculadora Interactiva de Ganancias para Vendedores Independientes ---
+    const SELLER_CALC_CONFIG = {
+      baseMenuPrice: 12500, // Precio base configurable por menú (ARS)
+      weeksPerMonth: 4,
+      minMenus: 1,
+      maxMenus: 150,
+      tiers: [
+        { level: 1, min: 1, max: 19, rate: 0.12, name: 'Nivel 1 · Inicial' },
+        { level: 2, min: 20, max: 49, rate: 0.16, name: 'Nivel 2 · Activo' },
+        { level: 3, min: 50, max: 99, rate: 0.20, name: 'Nivel 3 · Destacado' },
+        { level: 4, min: 100, max: Infinity, rate: 0.24, name: 'Nivel 4 · Referente + Equipo' }
+      ]
+    };
+
+    const calcSlider = document.getElementById('calc-menus-slider');
+    const calcInput = document.getElementById('calc-menus-input');
+    const calcNivelEl = document.getElementById('calc-nivel-nombre');
+    const calcComisionEl = document.getElementById('calc-comision-pct');
+    const calcSemanalEl = document.getElementById('calc-ganancia-semanal');
+    const calcMensualEl = document.getElementById('calc-ganancia-mensual');
+    const calcPorMenuEl = document.getElementById('calc-por-menu');
+    const calcPrecioBaseEl = document.getElementById('calc-precio-base');
+
+    function getSellerTier(weeklyMenus) {
+      return SELLER_CALC_CONFIG.tiers.find(t => weeklyMenus >= t.min && weeklyMenus <= t.max) || SELLER_CALC_CONFIG.tiers[0];
+    }
+
+    function updateSellerCalculator(rawMenus) {
+      let menus = parseInt(rawMenus, 10);
+      if (Number.isNaN(menus)) menus = SELLER_CALC_CONFIG.minMenus;
+      menus = Math.max(SELLER_CALC_CONFIG.minMenus, Math.min(SELLER_CALC_CONFIG.maxMenus, menus));
+
+      if (calcSlider) calcSlider.value = String(menus);
+      if (calcInput && document.activeElement !== calcInput) calcInput.value = String(menus);
+
+      const tier = getSellerTier(menus);
+      const perMenuEarning = Math.round(SELLER_CALC_CONFIG.baseMenuPrice * tier.rate);
+      const weeklyEarning = Math.round(menus * SELLER_CALC_CONFIG.baseMenuPrice * tier.rate);
+      const monthlyEarning = weeklyEarning * SELLER_CALC_CONFIG.weeksPerMonth;
+
+      if (calcNivelEl) calcNivelEl.textContent = tier.name;
+      if (calcComisionEl) calcComisionEl.textContent = `${Math.round(tier.rate * 100)}%`;
+      if (calcPorMenuEl) calcPorMenuEl.textContent = `$${perMenuEarning.toLocaleString('es-AR')}`;
+      if (calcSemanalEl) calcSemanalEl.textContent = `$${weeklyEarning.toLocaleString('es-AR')}`;
+      if (calcMensualEl) calcMensualEl.textContent = `$${monthlyEarning.toLocaleString('es-AR')}`;
+      if (calcPrecioBaseEl) calcPrecioBaseEl.textContent = `$${SELLER_CALC_CONFIG.baseMenuPrice.toLocaleString('es-AR')}`;
+
+      // Resaltar tarjeta de nivel activo en #vendedores
+      SELLER_CALC_CONFIG.tiers.forEach(t => {
+        const card = document.getElementById(`tier-card-${t.level}`);
+        if (!card) return;
+        if (t.level === tier.level) {
+          card.classList.add('ring-2', 'ring-brand-lime', 'border-brand-lime');
+        } else {
+          card.classList.remove('ring-2', 'ring-brand-lime', 'border-brand-lime');
+        }
+      });
+
+      return { menus, tier, weeklyEarning, monthlyEarning };
+    }
+
+    function setCalculatorMenus(val) {
+      if (calcInput) calcInput.value = String(val);
+      updateSellerCalculator(val);
+    }
+
+    function applySellerCalculation() {
+      const currentVal = calcSlider ? calcSlider.value : 25;
+      const result = updateSellerCalculator(currentVal);
+      const inputComensales = document.getElementById('comensales');
+      const textMensaje = document.getElementById('mensaje');
+
+      selectInterest('vendedor_independiente', false);
+      if (inputComensales) inputComensales.value = String(result.menus);
+      if (textMensaje) {
+        textMensaje.value = `¡Hola! Quiero sumarme como vendedor independiente de Foodai.\nObjetivo estimado: ${result.menus} menús por semana (${result.tier.name} · ${Math.round(result.tier.rate * 100)}% ilustrativo).\nMi experiencia / zona en Jujuy: `;
+      }
+      scrollToContact();
+    }
+
+    if (calcSlider) {
+      calcSlider.addEventListener('input', (e) => {
+        if (calcInput) calcInput.value = e.target.value;
+        updateSellerCalculator(e.target.value);
+      });
+    }
+
+    if (calcInput) {
+      calcInput.addEventListener('input', (e) => {
+        if (e.target.value === '') return;
+        updateSellerCalculator(e.target.value);
+      });
+      calcInput.addEventListener('blur', (e) => {
+        const result = updateSellerCalculator(e.target.value);
+        e.target.value = String(result.menus);
+      });
+    }
+
+    // Inicializar calculadora con valor por defecto (25 menús/semana)
+    updateSellerCalculator(calcSlider ? calcSlider.value : 25);
 
     const selectServEl = document.getElementById('servicio');
     if (selectServEl) {
