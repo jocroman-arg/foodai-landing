@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FOODAI - Catering Inteligente y Data-Driven</title>
+  <title>FOODAI — Menús Ejecutivos de Fin de Semana y Red de Vendedores | Jujuy</title>
   <meta name="description"
-    content="Optimiza tus eventos corporativos con catering inteligente. Algoritmos predictivos para cero desperdicio, eficiencia operativa y catering express en San Salvador de Jujuy.">
+    content="Cooperativa gastronómica Foodai en San Salvador de Jujuy. Preventa de lunes a viernes de 2 menús ejecutivos producidos bajo pedido y entregados sábados y domingos. Sumate como vendedor independiente.">
 
   <!-- Tailwind CSS v4 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -108,10 +108,11 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-        <a href="#propuesta" class="hover:text-white transition-colors">Nuestros Servicios</a>
-        <a href="#viandas" class="hover:text-white transition-colors">Packs de Viandas</a>
-        <a href="#simulador" class="hover:text-white transition-colors">Catering Corporativo</a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#como-funciona" class="hover:text-white transition-colors">Cómo Funciona</a>
+        <a href="#menus-finde" class="hover:text-white transition-colors">Menús del Finde</a>
+        <a href="#vendedores" class="hover:text-white transition-colors">Vendedores</a>
+        <a href="#viandas" class="hover:text-white transition-colors">Packs Viandas</a>
         <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
       </nav>
 
@@ -122,16 +123,16 @@
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-9-1a2 2 0 0 1 4 0v1h-4V6zm9 14H5V9h3v2a1 1 0 0 0 2 0V9h4v2a1 1 0 0 0 2 0V9h3v11z"/>
           </svg>
-          Pedir por PedidosYa
+          PedidosYa
         </a>
-        <a href="#contacto"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-white bg-zinc-900 border border-zinc-800 rounded-xl hover:border-brand-lime hover:bg-zinc-900/80 transition-all duration-300">
-          Cotizar Ahora
+        <a href="#menus-finde"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl hover:opacity-95 transition-all duration-300 shadow-md shadow-brand-emerald/15">
+          Pedir para el Finde
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-zinc-400 hover:text-white focus:outline-none"
+      <button id="mobile-menu-btn" class="lg:hidden text-zinc-400 hover:text-white focus:outline-none"
         aria-label="Abrir menú">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -141,22 +142,28 @@
     </div>
 
     <!-- Mobile Nav Overlay -->
-    <div id="mobile-menu" class="hidden md:hidden border-b border-zinc-900 bg-brand-dark px-6 py-6 space-y-4">
-      <a href="#propuesta" class="block text-zinc-400 hover:text-white transition-colors">Nuestros Servicios</a>
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-zinc-900 bg-brand-dark px-6 py-6 space-y-4">
+      <a href="#como-funciona" class="block text-zinc-400 hover:text-white transition-colors">Cómo Funciona</a>
+      <a href="#menus-finde" class="block text-zinc-400 hover:text-white transition-colors">Menús del Finde</a>
+      <a href="#vendedores" class="block text-zinc-400 hover:text-white transition-colors">Red de Vendedores</a>
       <a href="#viandas" class="block text-zinc-400 hover:text-white transition-colors">Packs de Viandas</a>
       <a href="#simulador" class="block text-zinc-400 hover:text-white transition-colors">Catering Corporativo</a>
       <a href="#contacto" class="block text-zinc-400 hover:text-white transition-colors">Contacto</a>
       <div class="pt-2 space-y-3">
+        <a href="#menus-finde"
+          class="block w-full text-center py-3 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl">
+          Pedir menús para el finde
+        </a>
+        <a href="#vendedores"
+          class="block w-full text-center py-3 text-sm font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-brand-emerald rounded-xl transition-colors">
+          Ser vendedor independiente
+        </a>
         <a href="https://www.pedidosya.com.ar/" target="_blank" rel="noopener noreferrer"
           class="flex items-center justify-center gap-2 w-full py-3 text-sm font-bold text-white bg-[#ea002a] hover:bg-[#d00025] rounded-xl transition-all duration-300 shadow-md shadow-[#ea002a]/20">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-9-1a2 2 0 0 1 4 0v1h-4V6zm9 14H5V9h3v2a1 1 0 0 0 2 0V9h4v2a1 1 0 0 0 2 0V9h3v11z"/>
           </svg>
           Pedir por PedidosYa
-        </a>
-        <a href="#contacto"
-          class="block w-full text-center py-3 text-sm font-semibold text-white bg-gradient-to-r from-brand-emerald to-brand-lime rounded-xl">
-          Cotizar Ahora
         </a>
       </div>
     </div>
@@ -171,18 +178,18 @@
         <div
           class="inline-flex items-center gap-2 px-3 py-1 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-xs font-medium text-brand-emerald">
           <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
-          CATERING DE PRÓXIMA GENERACIÓN
+          COOPERATIVA GASTRONÓMICA · SAN SALVADOR DE JUJUY
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-white font-heading">
-          Catering <span
-            class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald to-brand-lime">Data-Driven</span>
-          para Eventos Corporativos.
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-white font-heading">
+          Almuerzos ejecutivos de <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald to-brand-lime">fin de semana</span>,
+          cocinados solo bajo pedido.
         </h1>
 
-        <p class="text-lg text-zinc-400 leading-relaxed max-w-xl">
-          Optimizamos cada recurso culinario mediante algoritmos predictivos. Diseñamos banquetes corporativos
-          impecables en Jujuy, garantizando desperdicio cero y máxima rentabilidad.
+        <p class="text-lg text-zinc-400 leading-relaxed max-w-2xl">
+          Operamos por ciclos semanales: <strong class="text-zinc-200">preventa de lunes a viernes</strong> de
+          <strong class="text-zinc-200">2 menús ejecutivos completos</strong> (plato principal + pan + postre, con opción de entrada/sopa o combo), producidos a medida por la cooperativa y <strong class="text-zinc-200">entregados sábados y domingos</strong> en San Salvador de Jujuy.
         </p>
 
         <!-- Bullet List -->
@@ -194,7 +201,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Predicción de raciones con 99.8% de precisión</span>
+            <span class="text-sm font-medium text-zinc-300">Preventa Lun a Vie · 2 menús ejecutivos frescos y rotativos cada semana</span>
           </div>
           <div class="flex items-center gap-3">
             <div
@@ -203,8 +210,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Menús inteligentes ajustados al perfil de tus
-              comensales</span>
+            <span class="text-sm font-medium text-zinc-300">Menú completo (principal + pan + postre) con promo por combo Sáb + Dom</span>
           </div>
           <div class="flex items-center gap-3">
             <div
@@ -213,19 +219,22 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <span class="text-sm font-medium text-zinc-300">Reducción de huella de carbono y desperdicios</span>
+            <span class="text-sm font-medium text-zinc-300">Red comercial abierta: sumate como vendedor independiente y cobrá comisiones escalonadas</span>
           </div>
         </div>
 
-        <!-- Buttons CTA -->
-        <div class="flex flex-col sm:flex-row gap-4 pt-4">
-          <a href="#contacto"
-            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:from-brand-emerald/90 hover:to-brand-lime/90 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
-            Cotizar evento
+        <!-- Doble CTA Diferenciado -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <a href="#menus-finde"
+            class="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm sm:text-base font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:from-brand-emerald/90 hover:to-brand-lime/90 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
+            <span>Pedir menús para el finde</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
           </a>
-          <a href="#simulador"
-            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-xl transition-all duration-300 hover:bg-zinc-900/65">
-            Probar Simulador
+          <a href="#vendedores"
+            class="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm sm:text-base font-semibold text-white bg-zinc-900 border border-brand-emerald/40 hover:border-brand-lime rounded-xl transition-all duration-300 hover:bg-zinc-900/80">
+            <span>Sumarme como vendedor independiente</span>
           </a>
         </div>
 
@@ -272,185 +281,481 @@
 
           <!-- Floating Metrics Badge 1 -->
           <div
-            class="absolute -top-6 -left-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float">
+            class="absolute -top-4 left-2 sm:-top-6 sm:-left-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float">
             <div class="w-10 h-10 rounded-xl bg-brand-emerald/10 flex items-center justify-center text-brand-emerald">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                 </path>
               </svg>
             </div>
             <div>
-              <p class="text-xs text-zinc-500 font-medium">Exactitud de Porción</p>
-              <p class="text-base font-bold text-white font-heading">99.8% Precisión</p>
+              <p class="text-xs text-zinc-400 font-medium">Ciclo MVP Semanal</p>
+              <p class="text-sm sm:text-base font-bold text-white font-heading">Preventa Lun–Vie</p>
             </div>
           </div>
 
           <!-- Floating Metrics Badge 2 -->
           <div
-            class="absolute -bottom-6 -right-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float-delayed">
+            class="absolute -bottom-4 right-2 sm:-bottom-6 sm:-right-6 bg-zinc-900/90 border border-zinc-800/80 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md animate-float-delayed">
             <div class="w-10 h-10 rounded-xl bg-brand-lime/10 flex items-center justify-center text-brand-lime">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3M3 12a12 12 0 1024 0M4.5 12h15">
+                  d="M5 13l4 4L19 7">
                 </path>
               </svg>
             </div>
             <div>
-              <p class="text-xs text-zinc-500 font-medium">Desperdicio Evitado</p>
-              <p class="text-base font-bold text-white font-heading">-30% Costo Promedio</p>
+              <p class="text-xs text-zinc-400 font-medium">Entregas Sáb y Dom</p>
+              <p class="text-sm sm:text-base font-bold text-white font-heading">Producción a Medida</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Propuesta de Valor Section -->
-    <section id="propuesta" class="py-24 border-t border-zinc-900">
+    <!-- Cómo Funciona el MVP Section (3 Pasos) -->
+    <section id="como-funciona" class="py-24 border-t border-zinc-900">
       <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Soluciones Gastronómicas</h2>
+        <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Modelo Cooperativo MVP</h2>
         <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
-          Nuestras Líneas de Servicio
+          Cómo Funciona Foodai cada Semana
         </p>
         <p class="text-zinc-400">
-          Unimos tecnología culinaria, planificación inteligente y producción para potenciar tu empresa o
-          emprendimiento gastronómico.
+          Un ciclo simple, transparente y sin desperdicios pensado para resolver tus almuerzos del fin de semana en San Salvador de Jujuy.
         </p>
       </div>
 
-      <!-- Grid Columns -->
+      <!-- 3 Pasos Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-        <!-- Column 1: Catering Corporativo -->
+        <!-- Paso 1: Preventa -->
         <article
-          class="group bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-zinc-700/80 flex flex-col justify-between">
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between">
           <div>
-            <div
-              class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                </path>
-              </svg>
+            <div class="flex items-center justify-between mb-6">
+              <div
+                class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                  </path>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-[11px] font-mono font-bold text-brand-lime">
+                PASO 01 · LUN A VIE
+              </span>
             </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-heading">Catering Corporativo</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed mb-4">
-              Eventos corporativos impecables en Jujuy. Formatos flexibles diseñados con precisión:
+            <h3 class="text-xl font-bold text-white mb-3 font-heading">Preventa Semanal</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+              Elegí entre los <strong class="text-zinc-200">2 menús ejecutivos de la semana</strong> (plato principal + pan + postre) y reservá tus almuerzos antes del horario de corte del viernes.
             </p>
-            <ul class="space-y-2 text-xs text-zinc-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Desayunos & Coffee Breaks
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Almuerzos Ejecutivos
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Finger Food
-              </li>
-            </ul>
-            <p
-              class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/10 rounded-lg p-3">
-              💡 <strong>Planificación Eficiente:</strong> Producción justa basada en asistencia confirmada digitalmente
-              para optimizar insumos y costos.
+            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3">
+              🗓️ <strong>Horario de corte:</strong> Viernes 18:00 hs (ajustable por campaña). Reservás por formulario o con tu vendedor independiente.
+            </p>
+          </div>
+          <div class="pt-6">
+            <a href="#menus-finde"
+              class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
+              Ver los 2 menús de la semana &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Paso 2: Producción a Medida -->
+        <article
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-lime/50 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div
+                class="w-12 h-12 rounded-xl bg-brand-lime/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z">
+                  </path>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-[11px] font-mono font-bold text-brand-emerald">
+                PASO 02 · BAJO PEDIDO
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 font-heading">Producción a Medida</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+              Con los pedidos confirmados, <strong class="text-zinc-200">la cooperativa compra y cocina exactamente lo pedido</strong>, evitando sobrantes, mermas y sobreproducción innecesaria.
+            </p>
+            <p class="text-xs text-brand-lime font-semibold bg-brand-lime/5 border border-brand-lime/15 rounded-lg p-3">
+              ♻️ <strong>Cero Desperdicio:</strong> Al concentrar la producción en 2 menús por semana, aseguramos materia prima fresca y precios accesibles.
             </p>
           </div>
           <div class="pt-6">
             <a href="#simulador"
               class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
-              Simular Catering &rarr;
+              Ver impacto ambiental &rarr;
             </a>
           </div>
         </article>
 
-        <!-- Column 2: Viandas Prepago -->
+        <!-- Paso 3: Entrega Sábado y Domingo -->
         <article
-          class="group bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-zinc-700/80 flex flex-col justify-between">
+          class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-brand-emerald/50 flex flex-col justify-between">
           <div>
-            <div
-              class="w-12 h-12 rounded-xl bg-brand-lime/10 text-brand-lime flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
-                </path>
-              </svg>
+            <div class="flex items-center justify-between mb-6">
+              <div
+                class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-lime flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4">
+                  </path>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-[11px] font-mono font-bold text-brand-lime">
+                PASO 03 · SÁB Y DOM
+              </span>
             </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-heading">Packs de Viandas Diarias</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed mb-4">
-              La solución perfecta para tu alimentación diaria. Suscripción flexible de comidas de calidad con
-              descuentos por pago anticipado:
+            <h3 class="text-xl font-bold text-white mb-3 font-heading">Entrega el Fin de Semana</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+              Recibí tus almuerzos listos sábado y/o domingo al mediodía en San Salvador de Jujuy. Elegí cómo retirarlos o recibirlos con total transparencia.
             </p>
-            <ul class="space-y-2 text-xs text-zinc-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
-                Packs de 5, 10 o 15 comidas
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
-                Descuentos por pago del 100%, 75% o 50%
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
-                Precios que se ajustan a tu necesidad
-              </li>
-            </ul>
-            <p class="text-xs text-brand-lime font-semibold bg-brand-lime/5 border border-brand-lime/10 rounded-lg p-3">
-              ⚡ <strong>Nutrición y Comodidad:</strong> Recibe viandas frescas listas para consumir, planificando tu mes
-              y asegurando el mejor precio.
+            <p class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/15 rounded-lg p-3">
+              🛵 <strong>Envío, Retiro y Combo:</strong> Retiro sin cargo en punto de la cooperativa, envío con tarifa transparente según barrio y <strong class="text-white">promo especial por combo Sáb + Dom</strong>.
             </p>
           </div>
           <div class="pt-6">
-            <a href="#viandas"
+            <a href="#contacto" onclick="selectInterest('menu_finde', false)"
               class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
-              Ver Packs & Descuentos &rarr;
+              Reservar mi almuerzo &rarr;
             </a>
           </div>
         </article>
 
-        <!-- Column 3: Socio Distribuidor (Business in a Box) -->
+      </div>
+    </section>
+
+    <!-- 2 Menús Ejecutivos del Fin de Semana Section -->
+    <section id="menus-finde" class="py-24 border-t border-zinc-900">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 bg-brand-lime/10 border border-brand-lime/20 rounded-full text-[11px] font-mono font-semibold text-brand-lime uppercase tracking-wider">
+          Preventa Abierta · Lun a Vie
+        </div>
+        <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
+          2 Menús Ejecutivos del Fin de Semana
+        </p>
+        <p class="text-zinc-400">
+          Cada menú incluye <strong class="text-zinc-200">plato principal + pan + postre</strong> (con evaluación de entrada/sopa opcional). Precios locales de referencia sin envío, editables cada semana.
+        </p>
+      </div>
+
+      <!-- Grid Modular 2 Tarjetas (Menú 1 y Menú 2) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- EDITABLE: Menú 1 -->
         <article
-          class="group bg-zinc-900/30 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md hover:-translate-y-1 transition-all duration-300 hover:border-zinc-700/80 flex flex-col justify-between">
-          <div>
-            <div
-              class="w-12 h-12 rounded-xl bg-brand-emerald/10 text-brand-lime flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
-                </path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-heading">Conviértete en Socio Distribuidor</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed mb-4">
-              Inicia tu propio negocio gastronómico sin cocinar. Nosotros absorbemos la producción y tú te encargas de las ventas digitales o físicas.
-            </p>
-            <ul class="space-y-2 text-xs text-zinc-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Pack de stock inicial incluido
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Modelo Llave en Mano (Business in a Box)
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-                Alta rentabilidad sin costos fijos de cocina
-              </li>
-            </ul>
-            <p
-              class="text-xs text-brand-emerald font-semibold bg-brand-emerald/5 border border-brand-emerald/10 rounded-lg p-3">
-              💼 <strong>Negocio Cero Riesgo:</strong> Nosotros absorbemos la producción y tú comercializas. ¡Crea tu propio negocio de distribución!
-            </p>
+          class="relative bg-zinc-900/35 border border-zinc-800/80 hover:border-brand-emerald/60 rounded-3xl p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 w-40 h-40 bg-brand-emerald/10 blur-3xl rounded-full pointer-events-none -z-10">
           </div>
-          <div class="pt-6">
-            <a href="#contacto" onclick="selectService('emprendedor')"
-              class="text-sm font-semibold text-brand-lime hover:underline inline-flex items-center gap-1">
-              Conocer el Pack de Inversión &rarr;
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <span class="px-3 py-1 bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30 text-[11px] font-mono font-bold uppercase tracking-wider rounded-full">
+                Menú 1 · Clásico
+              </span>
+              <span class="text-xs font-mono text-zinc-400">
+                Entrega Sáb y/o Dom
+              </span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
+              Suprema a la Napolitana con Puré Cremoso
+            </h3>
+            <p class="text-xs text-zinc-500 font-mono mb-6">
+              (Plato de ejemplo semanal — editable según carta de la cooperativa)
+            </p>
+
+            <!-- Composición Modular -->
+            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5 mb-6">
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Plato principal:</strong> Suprema de pollo gratinada con salsa casera, muzzarella y puré de papas cremoso.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Panificado:</strong> Pan artesanal casero del día incluido.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Flan casero con dulce de leche o postre fresco del día.</p>
+              </div>
+              <div class="flex items-start gap-3 pt-2 border-t border-zinc-800/70">
+                <span class="mt-1 w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                <p class="text-xs text-zinc-400"><strong class="text-zinc-300">Opcional en evaluación:</strong> Adicional de entrada o sopa casera de estación.</p>
+              </div>
+            </div>
+
+            <!-- Precio y Promo Combo -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio de referencia (sin envío)</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-4xl font-extrabold text-white font-mono">$12.500</span>
+                  <span class="text-xs text-zinc-400">/ almuerzo</span>
+                </div>
+              </div>
+              <div class="bg-brand-lime/10 border border-brand-lime/25 rounded-xl px-4 py-2.5">
+                <p class="text-[11px] font-bold text-brand-lime uppercase tracking-wider">Promo Combo Sáb + Dom</p>
+                <p class="text-xs text-zinc-200 font-mono mt-0.5">$23.000 por 2 almuerzos <span class="text-brand-lime">(ahorrás $2.000)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones Acción Menú 1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="selectWeekendMenu('Menú 1 — Suprema a la Napolitana ($12.500)', 12500)"
+              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+              Reservar en Formulario
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+            <a href="https://wa.me/5493880000000?text=Hola%20Foodai!%20Quiero%20reservar%20el%20Men%C3%BA%201%20del%20fin%20de%20semana%20(Suprema%20a%20la%20Napolitana%20-%20%2412.500)."
+              target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+              Consultar por WhatsApp
             </a>
           </div>
         </article>
+
+        <!-- EDITABLE: Menú 2 -->
+        <article
+          class="relative bg-zinc-900/40 border-2 border-brand-emerald/35 hover:border-brand-emerald/80 rounded-3xl p-8 backdrop-blur-md flex flex-col justify-between transition-all duration-300 overflow-hidden group">
+          <div
+            class="absolute -top-1 -right-1 bg-brand-lime text-zinc-950 text-[10px] font-extrabold font-mono uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl shadow-md">
+            ESPECIAL DEL FINDE
+          </div>
+          <div
+            class="absolute top-0 right-0 w-40 h-40 bg-brand-lime/10 blur-3xl rounded-full pointer-events-none -z-10">
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pr-28">
+              <span class="px-3 py-1 bg-brand-lime/15 text-brand-lime border border-brand-lime/30 text-[11px] font-mono font-bold uppercase tracking-wider rounded-full">
+                Menú 2 · Especial
+              </span>
+              <span class="text-xs font-mono text-zinc-400">
+                Entrega Sáb y/o Dom
+              </span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
+              Bondiola Braseada con Batatas Asadas
+            </h3>
+            <p class="text-xs text-zinc-500 font-mono mb-6">
+              (Plato de ejemplo semanal — editable según carta de la cooperativa)
+            </p>
+
+            <!-- Composición Modular -->
+            <div class="space-y-3 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5 mb-6">
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Plato principal:</strong> Bondiola en cocción lenta a la cerveza negra con batatas rústicas al horno y criolla.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Panificado:</strong> Pan casero recién horneado incluido.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+                <p class="text-sm text-zinc-300"><strong class="text-white">Postre:</strong> Mousse de chocolate artesanal o ensalada de frutas frescas.</p>
+              </div>
+              <div class="flex items-start gap-3 pt-2 border-t border-zinc-800/70">
+                <span class="mt-1 w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                <p class="text-xs text-zinc-400"><strong class="text-zinc-300">Opcional en evaluación:</strong> Adicional de entrada o sopa casera de estación.</p>
+              </div>
+            </div>
+
+            <!-- Precio y Promo Combo -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Precio de referencia (sin envío)</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-4xl font-extrabold text-white font-mono">$14.000</span>
+                  <span class="text-xs text-zinc-400">/ almuerzo</span>
+                </div>
+              </div>
+              <div class="bg-brand-emerald/10 border border-brand-emerald/30 rounded-xl px-4 py-2.5">
+                <p class="text-[11px] font-bold text-brand-emerald uppercase tracking-wider">Promo Combo Sáb + Dom</p>
+                <p class="text-xs text-zinc-200 font-mono mt-0.5">$26.000 por 2 almuerzos <span class="text-brand-lime">(combinables)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones Acción Menú 2 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="selectWeekendMenu('Menú 2 — Bondiola Braseada ($14.000)', 14000)"
+              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/15">
+              Reservar en Formulario
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+            <a href="https://wa.me/5493880000000?text=Hola%20Foodai!%20Quiero%20reservar%20el%20Men%C3%BA%202%20del%20fin%20de%20semana%20(Bondiola%20Braseada%20-%20%2414.000)."
+              target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-4 text-xs sm:text-sm font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Nota Transparente de Envío / Retiro / Combo -->
+      <div class="mt-8 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <strong class="text-white">Transparencia en precios y entregas:</strong> Valores referenciales en el rango local de $10.000 a $15.000 <strong class="text-white">sin envío</strong>. Podés coordinar <strong class="text-brand-lime">retiro sin cargo</strong> o <strong class="text-brand-emerald">envío a domicilio en San Salvador de Jujuy</strong> (costo informado según barrio al confirmar). También podés combinar Menú 1 + Menú 2 en tu promo Combo Sábado + Domingo.
+          </p>
+        </div>
+        <button type="button" onclick="selectWeekendMenu('Combo Sábado + Domingo (Menú 1 + Menú 2)', 24500)"
+          class="shrink-0 px-5 py-2.5 text-xs font-semibold text-brand-lime bg-brand-lime/10 border border-brand-lime/30 hover:bg-brand-lime hover:text-zinc-950 rounded-xl transition-all duration-300">
+          Pedir Combo Finde
+        </button>
+      </div>
+    </section>
+
+    <!-- Red de Vendedores Independientes Section (Captación Comercial) -->
+    <section id="vendedores" class="py-24 border-t border-zinc-900">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Columna Izquierda: Propuesta y Transparencia -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-3">
+            <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Captación Comercial · Jujuy</h2>
+            <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading leading-tight">
+              Red de Vendedores Independientes
+            </p>
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Comercializá los menús semanales de Foodai desde tu celular, oficina, barrio o redes sociales sin cocinar ni invertir en infraestructura.
+            </p>
+          </div>
+
+          <!-- Bloque Legal / Modalidad Clara -->
+          <div class="bg-zinc-900/50 border border-brand-emerald/30 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2 text-brand-emerald text-xs font-bold uppercase tracking-wider">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+              Modalidad Independiente y Transparente
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Quienes se suman operan como <strong class="text-white">vendedores independientes</strong>: <strong class="text-brand-lime">no son socios de la cooperativa ni empleados en relación de dependencia</strong>.
+            </p>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              La cooperativa <strong class="text-zinc-200">produce, entrega y factura/liquida comisiones escalonadas por volumen de ventas</strong> confirmadas cada semana.
+            </p>
+          </div>
+
+          <!-- Beneficios + Proyección -->
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+              <span><strong class="text-white">Cero carga operativa de cocina:</strong> vos tomás pedidos de lunes a viernes y la cooperativa cocina y coordina la entrega.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>
+              <span><strong class="text-white">Material listo para vender:</strong> te enviamos placas de los 2 menús cada lunes para compartir por WhatsApp e Instagram.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+              <span><strong class="text-white">Proyección futura de crecimiento:</strong> a medida que escales resultados, el modelo contempla la posibilidad de <strong class="text-brand-lime">desarrollar tu propio equipo de ventas</strong>.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <button type="button" onclick="selectInterest('vendedor_independiente', true)"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-semibold text-zinc-950 bg-gradient-to-r from-brand-emerald to-brand-lime hover:opacity-95 rounded-xl transition-all duration-300 shadow-lg shadow-brand-emerald/20 hover:scale-[1.02]">
+              Postularme como vendedor independiente
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tabla / Bloques de Comisiones Escalonadas -->
+        <div class="lg:col-span-7">
+          <div class="bg-zinc-900/35 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/70 pb-5">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white font-heading">Comisiones Escalonadas por Volumen</h3>
+                <p class="text-xs text-zinc-400 mt-1">Escalones de ejemplo ajustables según campaña semanal del MVP.</p>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-brand-lime/10 border border-brand-lime/25 text-[10px] font-mono font-bold text-brand-lime uppercase tracking-wider">
+                Liquidación Semanal
+              </span>
+            </div>
+
+            <!-- Bloques / Tabla de Escalones -->
+            <div class="space-y-4">
+
+              <!-- Escalón 1 -->
+              <div class="bg-zinc-950/75 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-zinc-700 transition-colors">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-mono font-bold text-zinc-400">ESCALÓN 01</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-full">1 a 15 menús / semana</span>
+                  </div>
+                  <h4 class="text-base font-bold text-white font-heading">Vendedor Inicial</h4>
+                  <p class="text-xs text-zinc-400">Ideal para empezar ofreciendo entre contactos, familia, oficina o vecinos de tu barrio.</p>
+                </div>
+                <div class="sm:text-right shrink-0">
+                  <p class="text-3xl font-extrabold text-white font-mono">10%</p>
+                  <p class="text-[11px] text-zinc-500 font-mono">comisión ref.*</p>
+                </div>
+              </div>
+
+              <!-- Escalón 2 -->
+              <div class="bg-zinc-950/75 border border-brand-emerald/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-brand-emerald transition-colors">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-mono font-bold text-brand-emerald">ESCALÓN 02</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald rounded-full">16 a 35 menús / semana</span>
+                  </div>
+                  <h4 class="text-base font-bold text-white font-heading">Vendedor Activo</h4>
+                  <p class="text-xs text-zinc-400">Mejor porcentaje al sostener preventa recurrente y clientes fieles cada fin de semana.</p>
+                </div>
+                <div class="sm:text-right shrink-0">
+                  <p class="text-3xl font-extrabold text-brand-emerald font-mono">15%</p>
+                  <p class="text-[11px] text-zinc-500 font-mono">comisión ref.*</p>
+                </div>
+              </div>
+
+              <!-- Escalón 3 -->
+              <div class="bg-gradient-to-r from-brand-emerald/10 via-zinc-950/80 to-brand-lime/10 border border-brand-lime/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-brand-lime transition-colors">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-mono font-bold text-brand-lime">ESCALÓN 03</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold bg-brand-lime/15 border border-brand-lime/30 text-brand-lime rounded-full">+36 menús / semana</span>
+                  </div>
+                  <h4 class="text-base font-bold text-white font-heading">Referente Comercial + Proyección de Equipo</h4>
+                  <p class="text-xs text-zinc-300">Máximo escalón de comisión individual y habilitación proyectada para <strong class="text-white">armar y desarrollar tu propio equipo de ventas</strong>.</p>
+                </div>
+                <div class="sm:text-right shrink-0">
+                  <p class="text-3xl font-extrabold text-brand-lime font-mono">20%</p>
+                  <p class="text-[11px] text-zinc-400 font-mono">comisión ref.*</p>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="text-[11px] text-zinc-500 leading-relaxed pt-2 border-t border-zinc-800/70">
+              * Escalones y porcentajes orientativos editables para el lanzamiento del MVP. La cooperativa factura/liquida las comisiones en función de los pedidos efectivamente confirmados y entregados. Sin vínculo laboral ni condición societaria.
+            </p>
+          </div>
+        </div>
 
       </div>
     </section>
@@ -649,7 +954,7 @@
           </div>
 
           <!-- Slider Comensales -->
-          <div class="space-y-4 bg-zinc-900/40 border border-zinc-850 p-6 rounded-2xl">
+          <div class="space-y-4 bg-zinc-900/40 border border-zinc-800 p-6 rounded-2xl">
             <div class="flex justify-between items-center">
               <label for="sim-comensales" class="text-sm font-medium text-zinc-300">Cantidad de Comensales</label>
               <span id="comensales-val" class="text-lg font-bold text-brand-lime font-mono">10</span>
@@ -664,7 +969,7 @@
           </div>
 
           <!-- Select Tipo Evento -->
-          <div class="space-y-4 bg-zinc-900/40 border border-zinc-850 p-6 rounded-2xl">
+          <div class="space-y-4 bg-zinc-900/40 border border-zinc-800 p-6 rounded-2xl">
             <label for="sim-evento" class="block text-sm font-medium text-zinc-300">Tipo de Menú</label>
             <select id="sim-evento"
               class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-brand-emerald transition-colors">
@@ -744,26 +1049,55 @@
       </div>
     </section>
 
-    <!-- Contact Form Section -->
+    <!-- Contact Form Section (Formulario Segmentado Netlify) -->
     <section id="contacto" class="py-24 border-t border-zinc-900">
       <div class="max-w-3xl mx-auto space-y-12">
 
         <div class="text-center space-y-4">
-          <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Pide tu Propuesta</h2>
-          <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">¿Cómo podemos ayudarte?</p>
-          <p class="text-zinc-400 text-sm max-w-lg mx-auto">
-            Completa los datos de tu solicitud. Nuestro equipo y algoritmos predictivos diseñarán la propuesta óptima
-            para tu requerimiento.
+          <h2 class="text-xs font-semibold tracking-wider text-brand-lime uppercase">Preventa y Red Comercial · Jujuy</h2>
+          <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">Elegí cómo querés sumarte</p>
+          <p class="text-zinc-400 text-sm max-w-xl mx-auto">
+            Reservá tus menús ejecutivos del fin de semana o postulate como vendedor independiente. Respondemos directamente por WhatsApp en San Salvador de Jujuy.
           </p>
         </div>
 
         <!-- Form Card Container -->
         <div id="form-container"
-          class="bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-8 md:p-10 backdrop-blur-md shadow-2xl relative">
+          class="bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-md shadow-2xl relative">
 
           <form name="cotizacion-foodai" method="POST" data-netlify="true" class="space-y-6">
             <!-- Hidden Netlify Form Input (Crucial for AJAX submission) -->
             <input type="hidden" name="form-name" value="cotizacion-foodai" />
+
+            <!-- Selector Segmentado de Interés Principal -->
+            <div class="space-y-3">
+              <p class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                ¿Cuál es tu interés principal?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="interest-menu-btn" onclick="selectInterest('menu_finde', false)"
+                  class="text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-brand-emerald/20 text-brand-lime flex items-center justify-center shrink-0 text-lg">
+                    🍽️
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-white font-heading">Quiero pedir menús para el finde</p>
+                    <p class="text-xs text-zinc-400 mt-0.5">Preventa Lun a Vie · Entrega Sáb y Dom</p>
+                  </div>
+                </button>
+
+                <button type="button" id="interest-vendedor-btn" onclick="selectInterest('vendedor_independiente', false)"
+                  class="text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-zinc-900 text-brand-emerald flex items-center justify-center shrink-0 text-lg">
+                    🚀
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-white font-heading">Quiero ser vendedor independiente</p>
+                    <p class="text-xs text-zinc-400 mt-0.5">Comisiones escalonadas sin cocinar</p>
+                  </div>
+                </button>
+              </div>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -771,66 +1105,75 @@
               <div class="space-y-2">
                 <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Nombre
                   Completo</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: María González" required
                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
-              <!-- Campo: Empresa / Negocio -->
+              <!-- Campo: WhatsApp / Teléfono -->
               <div class="space-y-2">
-                <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Empresa
-                  o Negocio</label>
-                <input type="text" id="empresa" name="empresa" placeholder="Empresa S.A. o Nombre de Fantasía" required
+                <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">WhatsApp / Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 388 412-3456" required
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+              </div>
+
+              <!-- Campo: Zona / Barrio (Jujuy) -->
+              <div class="space-y-2">
+                <label for="zona" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Zona / Barrio (San Salvador de Jujuy)</label>
+                <input type="text" id="zona" name="zona" placeholder="Ej: Centro, Los Perales, Cuyaya, Alto Comedero..." required
                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
-              <!-- Campo: Servicio de Interés -->
-              <div class="space-y-2 md:col-span-2">
+              <!-- Campo: Interés / Servicio (sincronizado con selector y packs/simulador) -->
+              <div class="space-y-2">
                 <label for="servicio"
-                  class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Servicio de Interés</label>
+                  class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Interés Principal / Servicio</label>
                 <select id="servicio" name="servicio" required
                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
-                  <option value="catering" selected>Catering Corporativo Inteligente</option>
+                  <option value="menu_finde" selected>Quiero pedir menús para el finde</option>
+                  <option value="vendedor_independiente">Quiero ser vendedor independiente</option>
                   <option value="viandas">Packs de Viandas Diarias Prepago</option>
-                  <option value="b2b">Producción Gastronómica B2B e Insumos</option>
-                  <option value="red">Quiero unirme a la Red de Emprendedores (Distribuidor)</option>
+                  <option value="catering">Catering Corporativo Inteligente</option>
                 </select>
               </div>
 
-              <!-- Campo: Cantidad (Comensales o viandas si aplica) -->
+              <!-- Campo: Cantidad (Menús / Comensales / Viandas) -->
               <div class="space-y-2">
-                <label for="comensales"
-                  class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Cantidad
-                  (Comensales/Viandas si aplica)</label>
-                <input type="number" id="comensales" name="comensales" min="1" max="500" value="10"
+                <label for="comensales" id="label-comensales"
+                  class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Cantidad de Menús / Porciones (Opcional)</label>
+                <input type="number" id="comensales" name="comensales" min="1" max="500" value="2"
                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
               <!-- Campo: Fecha Estimada -->
               <div class="space-y-2">
-                <label for="fecha" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Fecha
-                  Estimada (si aplica)</label>
+                <label for="fecha" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Fecha / Fin de Semana (Opcional)</label>
                 <input type="date" id="fecha" name="fecha"
                   class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 font-mono focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
               </div>
 
+              <!-- Campo: Empresa / Referencia (Opcional) -->
+              <div class="space-y-2 md:col-span-2">
+                <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Empresa, Referencia o Medio de Contacto Adicional (Opcional)</label>
+                <input type="text" id="empresa" name="empresa" placeholder="Opcional: nombre de tu empresa, grupo de trabajo o vendedor que te recomendó"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300">
+              </div>
+
             </div>
 
-            <!-- Notas Adicionales -->
+            <!-- Comentarios / Experiencia -->
             <div class="space-y-2">
-              <label for="mensaje"
-                class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Requerimientos o Detalles
-                Especiales (Opcional)</label>
+              <label for="mensaje" id="label-mensaje"
+                class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Comentarios, Menú Elegido o Experiencia (Opcional)</label>
               <textarea id="mensaje" name="mensaje" rows="4"
-                placeholder="Ej: Opciones vegetarianas, intolerancias, tipo de montaje, o detalles de tu local gastronómico..."
+                placeholder="Ej: Quiero reservar 2 Menú 1 para el sábado (o combo sáb + dom), prefiero retiro sin cargo o envío a domicilio..."
                 class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-all duration-300 resize-none"></textarea>
             </div>
 
-            <!-- Netlify CAPTCHA / Spam protection placeholder if required (optional) -->
-            <div class="flex items-center gap-2 pt-2">
+            <!-- Consentimiento -->
+            <div class="flex items-start gap-2.5 pt-2">
               <input type="checkbox" id="consent" required
-                class="w-4 h-4 bg-zinc-950 border-zinc-850 rounded text-brand-emerald focus:ring-0 focus:ring-offset-0">
-              <label for="consent" class="text-xs text-zinc-400">Acepto los términos de optimización y tratamiento de
-                datos corporativos.</label>
+                class="mt-0.5 w-4 h-4 bg-zinc-950 border-zinc-700 rounded text-brand-emerald focus:ring-0 focus:ring-offset-0">
+              <label for="consent" class="text-xs text-zinc-400">Acepto que la cooperativa Foodai me contacte por WhatsApp o teléfono para coordinar mi pedido o consulta comercial.</label>
             </div>
 
             <!-- Submit Button -->
@@ -856,8 +1199,7 @@
           <span class="text-lg font-bold text-white font-heading">FOOD<span class="text-brand-lime">AI</span></span>
         </div>
         <p class="text-zinc-500 text-sm max-w-sm">
-          Soluciones gastronómicas inteligentes y sustentables. Producción y catering eficiente en San Salvador de
-          Jujuy.
+          Cooperativa Gastronómica Foodai. Menús ejecutivos de fin de semana bajo preventa y red de vendedores independientes en San Salvador de Jujuy.
         </p>
         <!-- Redes Sociales -->
         <div class="flex items-center gap-4 pt-2">
@@ -886,7 +1228,9 @@
       <div class="space-y-4">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Navegación</h4>
         <ul class="space-y-2 text-sm text-zinc-500">
-          <li><a href="#propuesta" class="hover:text-white transition-colors">Nuestros Servicios</a></li>
+          <li><a href="#como-funciona" class="hover:text-white transition-colors">Cómo Funciona el MVP</a></li>
+          <li><a href="#menus-finde" class="hover:text-white transition-colors">Menús del Fin de Semana</a></li>
+          <li><a href="#vendedores" class="hover:text-white transition-colors">Red de Vendedores</a></li>
           <li><a href="#viandas" class="hover:text-white transition-colors">Packs de Viandas</a></li>
           <li><a href="#simulador" class="hover:text-white transition-colors">Catering Corporativo</a></li>
           <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
@@ -911,20 +1255,20 @@
             </svg>
             foodai.ltda@gmail.com
           </a>
-          <p>Operando en toda la región del NOA.</p>
-          <p class="text-xs font-mono text-zinc-650 pt-2">Engine version: v4.0.2</p>
+          <p>Foco inicial en San Salvador de Jujuy.</p>
+          <p class="text-xs font-mono text-zinc-500 pt-2">Foodai Cooperativa · MVP v1.0</p>
         </div>
       </div>
     </div>
 
     <!-- Bottom Line -->
     <div
-      class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-650">
-      <p>&copy; 2026 FOODAI. Todos los derechos reservados.</p>
+      class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+      <p>&copy; 2026 Cooperativa Gastronómica FOODAI. Todos los derechos reservados.</p>
       <p class="flex items-center gap-1.5">
-        Diseñado con precisión
+        Producción bajo pedido
         <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
-        Cero Desperdicio Garantizado
+        San Salvador de Jujuy
       </p>
     </div>
   </footer>
@@ -1076,19 +1420,79 @@
       scrollToContact();
     }
 
+    // Helper para segmentar el formulario MVP (Pedidos Finde vs Vendedor Independiente)
+    function syncInterestUI(value) {
+      const btnMenu = document.getElementById('interest-menu-btn');
+      const btnVend = document.getElementById('interest-vendedor-btn');
+      const labelMensaje = document.getElementById('label-mensaje');
+      const textMensaje = document.getElementById('mensaje');
+      const labelComensales = document.getElementById('label-comensales');
+
+      const activeClasses = 'text-left p-4 rounded-2xl border-2 border-brand-emerald bg-brand-emerald/10 transition-all duration-300 flex items-start gap-3';
+      const inactiveClasses = 'text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 hover:border-zinc-700 transition-all duration-300 flex items-start gap-3';
+
+      if (btnMenu && btnVend) {
+        btnMenu.className = value === 'menu_finde' ? activeClasses : inactiveClasses;
+        btnVend.className = value === 'vendedor_independiente' ? activeClasses : inactiveClasses;
+      }
+
+      if (labelMensaje && textMensaje) {
+        if (value === 'vendedor_independiente') {
+          labelMensaje.textContent = 'Comentarios o Experiencia en Ventas (Opcional)';
+          textMensaje.placeholder = 'Ej: Contanos brevemente si ya vendés por WhatsApp/redes, zona en Jujuy o disponibilidad para difundir la preventa de lunes a viernes...';
+          if (labelComensales) labelComensales.textContent = 'Objetivo Estimado de Menús / Semana (Opcional)';
+        } else {
+          labelMensaje.textContent = 'Comentarios, Menú Elegido o Entrega (Opcional)';
+          textMensaje.placeholder = 'Ej: Quiero reservar 2 Menú 1 para el sábado (o combo sáb + dom), prefiero retiro sin cargo o envío a domicilio...';
+          if (labelComensales) labelComensales.textContent = 'Cantidad de Menús / Porciones (Opcional)';
+        }
+      }
+    }
+
+    function selectInterest(interestValue, shouldScroll) {
+      const selectServ = document.getElementById('servicio');
+      if (selectServ) {
+        selectServ.value = interestValue;
+        syncInterestUI(interestValue);
+      }
+      if (shouldScroll) {
+        scrollToContact();
+      }
+    }
+
+    function selectWeekendMenu(menuName, refPrice) {
+      const selectServ = document.getElementById('servicio');
+      const textMensaje = document.getElementById('mensaje');
+      if (selectServ) {
+        selectServ.value = 'menu_finde';
+        syncInterestUI('menu_finde');
+      }
+      if (textMensaje) {
+        textMensaje.value = `¡Hola! Quiero reservar para el fin de semana: ${menuName} (precio ref. sin envío: $${refPrice.toLocaleString('es-AR')}).\nDía de entrega (Sáb / Dom / Combo) y modalidad (retiro o envío): `;
+      }
+      scrollToContact();
+    }
+
     // Helper para cambiar a otros servicios en las tarjetas
     function selectService(type) {
       const selectServ = document.getElementById('servicio');
       const textMensaje = document.getElementById('mensaje');
 
-      if (type === 'emprendedor') {
-        selectServ.value = 'red';
-        textMensaje.value = '¡Hola! Estoy interesado en conocer el Pack de Inversión (Business in a Box) para unirme como Socio Distribuidor de FoodAI en mi zona.';
-      } else if (type === 'b2b') {
-        selectServ.value = 'b2b';
-        textMensaje.value = '¡Hola! Me interesa solicitar información sobre producción gastronómica mayorista e insumos (papas, milanesas, vegetales) para mi negocio.';
+      if (type === 'emprendedor' || type === 'vendedor') {
+        selectServ.value = 'vendedor_independiente';
+        syncInterestUI('vendedor_independiente');
+        textMensaje.value = '¡Hola! Quiero sumarme a la Red de Vendedores Independientes de Foodai en San Salvador de Jujuy y conocer los escalones de comisión vigentes.';
+      } else if (type === 'catering') {
+        selectServ.value = 'catering';
+        syncInterestUI('catering');
+        textMensaje.value = '¡Hola! Me interesa solicitar información sobre Catering Corporativo Inteligente de Foodai.';
       }
       scrollToContact();
+    }
+
+    const selectServEl = document.getElementById('servicio');
+    if (selectServEl) {
+      selectServEl.addEventListener('change', (e) => syncInterestUI(e.target.value));
     }
 
     function scrollToContact() {
@@ -1202,6 +1606,10 @@
       `;
 
       // Enviar a Netlify
+      const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+
       fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -1209,6 +1617,11 @@
       })
         .then(() => {
           const formContainer = document.getElementById('form-container');
+          const selectedInterest = formData.get('servicio');
+          const successMsg = selectedInterest === 'vendedor_independiente'
+            ? 'Recibimos tu postulación para la Red de Vendedores Independientes. Te contactaremos por WhatsApp con las condiciones de preventa y comisiones escalonadas.'
+            : 'Recibimos tu solicitud en Cooperativa Foodai. Te escribiremos por WhatsApp para confirmar tu pedido, horario de corte y modalidad de entrega o retiro en Jujuy.';
+
           formContainer.innerHTML = `
           <div class="text-center py-12 px-4 md:px-8 space-y-6">
             <div class="w-16 h-16 bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald rounded-full flex items-center justify-center mx-auto shadow-lg shadow-brand-emerald/5">
@@ -1220,20 +1633,20 @@
             <div class="space-y-2">
               <h3 class="text-2xl font-bold text-white font-heading">¡Solicitud Recibida Exitosamente!</h3>
               <p class="text-zinc-400 text-sm max-w-md mx-auto">
-                Tu solicitud ha sido ingresada a nuestro sistema de producción. Un asesor técnico se contactará en menos de 2 horas para presentarte una propuesta exacta y optimizada.
+                ${successMsg}
               </p>
             </div>
 
             <!-- Terminal log feedback style -->
             <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-5 max-w-md mx-auto text-left space-y-1 font-mono text-[11px] text-zinc-500 shadow-inner">
               <p class="text-brand-lime">&gt; connection_established: ok</p>
-              <p>&gt; client_name: ${formData.get('nombre')}</p>
-              <p>&gt; client_company: ${formData.get('empresa')}</p>
-              <p>&gt; selected_service: ${formData.get('servicio')}</p>
-              <p>&gt; target_quantity: ${formData.get('comensales') || 'N/A'}</p>
-              <p>&gt; execution_date: ${formData.get('fecha') || 'Inmediato'}</p>
-              <p>&gt; processing_model: foodai_production_engine_v4</p>
-              <p class="text-brand-emerald">&gt; status: waiting_callback_auth</p>
+              <p>&gt; nombre: ${escapeHtml(formData.get('nombre'))}</p>
+              <p>&gt; whatsapp: ${escapeHtml(formData.get('telefono'))}</p>
+              <p>&gt; zona_jujuy: ${escapeHtml(formData.get('zona'))}</p>
+              <p>&gt; interes: ${escapeHtml(selectedInterest)}</p>
+              <p>&gt; cantidad: ${escapeHtml(formData.get('comensales') || 'N/A')}</p>
+              <p>&gt; fecha_estimada: ${escapeHtml(formData.get('fecha') || 'Próximo finde')}</p>
+              <p class="text-brand-emerald">&gt; status: confirmado_en_cooperativa_foodai</p>
             </div>
           </div>
         `;
